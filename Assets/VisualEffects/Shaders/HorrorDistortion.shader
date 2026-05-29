@@ -126,6 +126,8 @@ Shader "Horror/FullscreenDistortion"
 
             float2 DistortUV(float2 uv)
             {
+
+
                 float t = _Time.y;
 
                 float2 p = uv - 0.5;
@@ -140,7 +142,9 @@ Shader "Horror/FullscreenDistortion"
                 warp.x = sin((p.y * (_RecurDistance + 2.0) + t * (_SpeedX * 1.4)) + waveY * 8.0) * _WaveStrength;
                 warp.y = cos((p.x * (_RecurDistance + 1.0) - t * (_SpeedY * 1.2)) + waveX * 8.0) * _WaveStrength;
 
-                float2 offset = (float2(waveX, waveY) + warp - bend) * _Intensity * _Distortion;
+                float intensityMask = saturate((_Intensity - 0.7) / 0.3);
+
+                float2 offset = (float2(waveX, waveY) + warp - bend) * intensityMask * _Distortion;
 
                 return uv + offset;
             }

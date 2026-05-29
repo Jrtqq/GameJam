@@ -21,6 +21,7 @@ namespace BlueBeard.Player.Scales
             {
                 case Scales.Fear:
                     Fear.Value += value;
+                    Debug.Log(Fear.Value);
                     break;
                 case Scales.Compassion:
                     Compassion.Value += value;

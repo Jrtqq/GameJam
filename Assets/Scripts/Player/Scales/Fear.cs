@@ -17,7 +17,7 @@ namespace BlueBeard.Player.Scales
             }
             set
             {
-                _value = Mathf.Clamp(value, 0, 100);
+                _value = Mathf.Clamp(value, 0, 1);
                 Changed?.Invoke(_value);
             }
         }
