@@ -1,4 +1,5 @@
 using BlueBeard.Player.ItemInteraction;
+using System;
 
 namespace BlueBeard.Items.System
 {

@@ -1,6 +1,8 @@
+using BlueBeard.DialogSystem;
 using BlueBeard.Items;
 using BlueBeard.Items.System;
 using BlueBeard.Management.Contexts;
+using BlueBeard.Rooms;
 using System;
 using UnityEngine;
 
@@ -10,15 +12,20 @@ namespace BlueBeard.Management.GameStates
     {
         private GameFlowController controller;
         private DoorsContext doors;
+        private StorageRooms storageRooms;
 
-        public IdleState(GameFlowController controller, DoorsContext doors)
+        public IdleState(GameFlowController controller, StorageRooms storageRooms, DoorsContext doors)
         {
             this.controller = controller;
+            this.storageRooms = storageRooms;
             this.doors = doors;
         }
 
         public void OnEnter()
         {
+            doors.RemoveRandomDoor();
+            storageRooms.DeactivateCurrent();
+
             foreach (Door door in doors.GetStorageDoors())
             {
                 door.CloseManully();
@@ -39,9 +46,13 @@ namespace BlueBeard.Management.GameStates
         {
         }
 
-        private void OnDoorTriggered()
+        private void OnDoorTriggered(object door)
         {
-            controller.SwitchState<ExplorationState>();
+            if (door is Door d)
+            {
+                storageRooms.ActivateRandomStorage(d.DoorConnection);
+                controller.SwitchState<ExplorationState>();
+            }
         }
     }
 }

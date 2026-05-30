@@ -1,7 +1,9 @@
 using BlueBeard.Congiguration;
+using BlueBeard.DialogSystem;
 using BlueBeard.Items;
 using BlueBeard.Items.System;
 using BlueBeard.Management.Contexts;
+using BlueBeard.Rooms;
 using UnityEngine;
 
 namespace BlueBeard.Management.GameStates
@@ -11,12 +13,14 @@ namespace BlueBeard.Management.GameStates
         private GameFlowController controller;
         private DoorsContext doors;
         private GameStatesConfig config;
+        private StorageRooms storageRooms;
 
         private float gameStartTime;
 
-        public IntroState(GameFlowController controller, GameStatesConfig config, DoorsContext doors)
+        public IntroState(GameFlowController controller, StorageRooms storageRooms, GameStatesConfig config, DoorsContext doors)
         {
             this.controller = controller;
+            this.storageRooms = storageRooms;
             this.doors = doors;
             this.config = config;
         }
@@ -56,9 +60,13 @@ namespace BlueBeard.Management.GameStates
             }
         }
 
-        private void OnDoorTriggered()
+        private void OnDoorTriggered(object door)
         {
-            controller.SwitchState<ExplorationState>();
+            if (door is Door d)
+            {
+                storageRooms.ActivateRandomStorage(d.DoorConnection);
+                controller.SwitchState<ExplorationState>();
+            }
         }
     }
 }

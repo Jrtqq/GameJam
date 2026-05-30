@@ -9,18 +9,16 @@ namespace BlueBeard.Management.GameStates
         private GameFlowController controller;
         private GameStatesConfig config;
         private PlayerContext playerContext;
-        private RoomsContext roomContext;
         private DoorsContext doorsContext;
 
         private Vector3 dedPosition; //ded is a jokey name for the main antagonist
         private float timeEvaluated;
 
-        public HidingState(GameFlowController controller, GameStatesConfig config, PlayerContext playerContext, RoomsContext roomContext, DoorsContext doorsContext)
+        public HidingState(GameFlowController controller, GameStatesConfig config, PlayerContext playerContext, DoorsContext doorsContext)
         {
             this.controller = controller;
             this.config = config;
             this.playerContext = playerContext;
-            this.roomContext = roomContext;
             this.doorsContext = doorsContext;
         }
 
@@ -53,16 +51,10 @@ namespace BlueBeard.Management.GameStates
             Vector3 delta = playerContext.Position - dedPosition;
             dedPosition += config.DedSpeed * Time.deltaTime * delta.normalized;
 
-            Debug.Log(dedPosition);
-
-            if (roomContext.Safe.IsPlayerInside && doorsContext.SafeDoor.Opened == false)
-            {
+            if (playerContext.CurrentRoom == Rooms.RoomType.Safe && doorsContext.SafeDoor.Opened == false)
                 return;
-            }
             else if (delta.sqrMagnitude <= config.DedDeathDistance * config.DedDeathDistance)
-            {
                 controller.SwitchState<LoseState>();
-            }
         }
     }
 }

@@ -3,6 +3,8 @@ using UnityEngine;
 using BlueBeard.Management.GameStates;
 using BlueBeard.Management.Contexts;
 using BlueBeard.Congiguration;
+using BlueBeard.DialogSystem;
+using BlueBeard.Rooms;
 
 namespace BlueBeard.Management
 {
@@ -10,8 +12,10 @@ namespace BlueBeard.Management
     {
         [SerializeField] private GameStatesConfig config;
         [SerializeField] private DoorsContext doorsContext;
+        [SerializeField] private StorageRooms storageRooms;
         [SerializeField] private PlayerContext playerContext;
-        [SerializeField] private RoomsContext roomsContext;
+        [SerializeField] private CrowdVoice crowdController;
+        [SerializeField] private ExploreTimer timer;
 
         private IGameState[] states;
 
@@ -21,10 +25,10 @@ namespace BlueBeard.Management
         {
             states = new IGameState[5]
             {
-                new IntroState(this, config, doorsContext),
-                new IdleState(this, doorsContext),
-                new ExplorationState(this, config),
-                new HidingState(this, config, playerContext, roomsContext, doorsContext),
+                new IntroState(this, storageRooms, config, doorsContext),
+                new IdleState(this, storageRooms, doorsContext),
+                new ExplorationState(this, crowdController, timer, config),
+                new HidingState(this, config, playerContext, doorsContext),
                 new LoseState(this, config, playerContext)
             };
         }

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8965544399335568337}
   - component: {fileID: 4668352421731413821}
   - component: {fileID: 4645843726002222107}
+  - component: {fileID: 417031618806412336}
   m_Layer: 5
   m_Name: InteractionPrompt
   m_TagString: Untagged
@@ -88,3 +89,15 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &417031618806412336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660358984221577349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f634a3deaef7b24e98bd36d285a7eca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Billboard

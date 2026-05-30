@@ -1,4 +1,5 @@
 using BlueBeard.Congiguration;
+using BlueBeard.DialogSystem;
 using UnityEngine;
 
 namespace BlueBeard.Management.GameStates
@@ -7,32 +8,38 @@ namespace BlueBeard.Management.GameStates
     {
         private GameFlowController controller;
         private GameStatesConfig config;
+        private CrowdVoice crowdController;
+        private ExploreTimer timer;
 
-        private float timeEvaluated;
-
-        public ExplorationState(GameFlowController controller, GameStatesConfig config)
+        public ExplorationState(GameFlowController controller, CrowdVoice crowdController, ExploreTimer timer, GameStatesConfig config)
         {
             this.controller = controller;
+            this.crowdController = crowdController;
             this.config = config;
+            this.timer = timer;
         }
 
         public void OnEnter()
         {
-            timeEvaluated = 0;
+            timer.ResetSelf(config.ExplorationTime);
+            timer.gameObject.SetActive(true);
+            timer.Reached += OnTimeOut;
         }
 
         public void OnExit()
         {
+            timer.Reached -= OnTimeOut;
         }
 
         public void OnUpdate()
         {
-            timeEvaluated += Time.deltaTime;
 
-            if (timeEvaluated >= config.ExplorationTime)
-            {
-                controller.SwitchState<HidingState>();
-            }
+        }
+
+        private void OnTimeOut()
+        {
+            timer.gameObject.SetActive(false);
+            controller.SwitchState<HidingState>();
         }
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GameStatesConfig
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Congiguration.GameStatesConfig
   IntroIdlingTime: 3
-  ExplorationTime: 3
+  ExplorationTime: 30
   DedStartingPosition: {x: 0, y: 0, z: 0}
   DedSpeed: 1
   DedDeathDistance: 5

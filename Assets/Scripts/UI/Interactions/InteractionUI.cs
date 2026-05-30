@@ -23,9 +23,7 @@ namespace BlueBeard.UI
 
             if (interactor.Pointed != null)
             {
-                if (instantiated != null)
-                    LookOnPlayer();
-                else
+                if (instantiated == null)
                     Spawn();
             }
             else
@@ -33,12 +31,6 @@ namespace BlueBeard.UI
                 if (instantiated != null)
                     Despawn();
             }
-        }
-
-        private void LookOnPlayer()
-        {
-            Vector3 toCamera = camera.position - instantiated.position;
-            instantiated.rotation = Quaternion.LookRotation(-toCamera.normalized, Vector3.up);
         }
 
         private void Spawn()

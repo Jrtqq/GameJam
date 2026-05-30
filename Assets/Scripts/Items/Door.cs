@@ -8,13 +8,15 @@ namespace BlueBeard.Items
 {
     public class Door : MonoBehaviour, IActivatable
     {
+        [field:SerializeField] public Transform DoorConnection { get; private set; }
+
         [SerializeField] private new MeshRenderer renderer; //temporary, for testing
         [SerializeField] private new Collider collider;
         [SerializeField] private Collider interactionTrigger;
 
         public bool Opened { get; private set; } = false;
 
-        public event Action Triggered;
+        public event Action<object> Triggered;
 
         public void Interact(InteractionContext ctx)
         {
@@ -23,7 +25,7 @@ namespace BlueBeard.Items
             else
                 Close();
 
-            Triggered?.Invoke();
+            Triggered?.Invoke(this);
         }
 
         public void OpenManully()

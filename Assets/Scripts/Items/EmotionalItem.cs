@@ -12,9 +12,13 @@ namespace BlueBeard.Items
         [SerializeField] private float amount;
         [SerializeField] private Scales type;
 
+        public event Action<object> Triggered;
+
         public void Interact(InteractionContext ctx)
         {
             ctx.Player.ScaleController.Add(type, amount);
+
+            Triggered?.Invoke(this);
         }
     }
 }

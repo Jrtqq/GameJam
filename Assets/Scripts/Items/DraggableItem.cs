@@ -1,5 +1,7 @@
 using BlueBeard.Items.System;
 using BlueBeard.Player.ItemInteraction;
+using System;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 namespace BlueBeard.Items
@@ -9,14 +11,16 @@ namespace BlueBeard.Items
     {
         [SerializeField] private new Rigidbody rigidbody;
 
+        public event Action<object> Triggered;
+
         public void PickUp(InteractionContext ctx)
         {
-            Debug.Log("picked up!!");
+            Triggered?.Invoke(true);
         }
 
         public void Drop(InteractionContext ctx)
         {
-            Debug.Log("dropped :(");
+            Triggered?.Invoke(false);
         }
 
         public Rigidbody GetRigidbody() => rigidbody;
