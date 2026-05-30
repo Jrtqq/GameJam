@@ -1,4 +1,5 @@
 using BlueBeard.Items.System;
+using BlueBeard.Management.Contexts;
 using BlueBeard.Player.ItemInteraction;
 using BlueBeard.Player.Scales;
 using System;
@@ -14,9 +15,9 @@ namespace BlueBeard.Items
 
         public event Action<object> Triggered;
 
-        public void Interact(InteractionContext ctx)
+        public void Interact()
         {
-            ctx.Player.ScaleController.Add(type, amount);
+            PlayerContext.Instance.ScaleController.Add(type, amount);
 
             Triggered?.Invoke(this);
         }

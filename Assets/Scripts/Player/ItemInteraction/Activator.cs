@@ -17,8 +17,6 @@ namespace BlueBeard.Player.ItemInteraction
     [Serializable]
     public class Activator
     {
-        [SerializeField] private InputController inputController;
-
         private InteractionSystem interactionSystem;
 
         public void Init(InteractionSystem system)
@@ -28,30 +26,20 @@ namespace BlueBeard.Player.ItemInteraction
 
         public void OnEnable()
         {
-            inputController.TryInit();
-
-            inputController.Input.Player.Interact.performed += OnInteractButton;
+            InputController.Instance.Input.Player.Interact.performed += OnInteractButton;
         }
 
         public void OnDisable()
         {
-            inputController.Input.Player.Interact.performed -= OnInteractButton;
+            InputController.Instance.Input.Player.Interact.performed -= OnInteractButton;
         }
 
         private void OnInteractButton(InputAction.CallbackContext context)
         {
             if (interactionSystem.Pointed != null && interactionSystem.Pointed is IActivatable)
             {
-                (interactionSystem.Pointed as IActivatable).Interact(GetNeededContext());
+                (interactionSystem.Pointed as IActivatable).Interact();
             }
-        }
-
-        private InteractionContext GetNeededContext()
-        {
-            return new()
-            {
-                Player = interactionSystem.PlayerContext
-            };
         }
     }
 

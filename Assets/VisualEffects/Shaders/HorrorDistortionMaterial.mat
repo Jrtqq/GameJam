@@ -137,7 +137,7 @@ Material:
     - _SpeedZ: 0.85
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
-    - _StretchX: 0
+    - _StretchX: -0
     - _StretchY: -0
     - _Surface: 0
     - _WaveStrength: 0.02

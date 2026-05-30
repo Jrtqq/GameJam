@@ -208,8 +208,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u0430\u0439\u0434\u043B\u044E\u0441\u044C \u043D\u044F\u043C"
@@ -738,8 +736,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F TalkingItem (1) \u044D\u0442\u043E \u043C\u043E\u0439 Element 0"
@@ -1167,9 +1163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f57b16ded87940149abe8cc57b224af5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.CrowdVoice
-  playerContext: {fileID: 962221488}
-  storageRooms: {fileID: 926558407}
-  timer: {fileID: 2143542939}
   onStorageOpenSpeakerCount: 1
   exitRoomHint: 0.5
   hurryHint: 0.2
@@ -1263,8 +1256,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443 TalkingItem (5)"
@@ -1354,6 +1345,40 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 248115670}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &257932964
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 257932965}
+  m_Layer: 0
+  m_Name: =======TECHNICAL=======
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &257932965
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 257932964}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2029089189}
+  - {fileID: 2035143206}
+  - {fileID: 1042107065}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &265633844
 GameObject:
   m_ObjectHideFlags: 0
@@ -1531,8 +1556,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F TalkingItem (1) \u044D\u0442\u043E \u043C\u043E\u0439 Element 0"
@@ -1763,8 +1786,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u042D\u0422\u041E \u041F\u041E\u0421\u041B\u0415\u0414\u041D\u0418\u0419 \u041F\u0420\u0415\u0414\u041C\u0415\u0422"
@@ -2222,6 +2243,50 @@ Transform:
   - {fileID: 1141143273}
   m_Father: {fileID: 1162632094}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &391358563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 391358564}
+  - component: {fileID: 391358565}
+  m_Layer: 0
+  m_Name: Keys
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &391358564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391358563}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 636658260}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &391358565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391358563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de633d18e69487242ad07f68a4f34ec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.Keys
 --- !u!1 &391744640
 GameObject:
   m_ObjectHideFlags: 0
@@ -2836,8 +2901,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u043C\u044F\u0443"
@@ -3015,8 +3078,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u042D\u0422\u041E \u041F\u041E\u0421\u041B\u0415\u0414\u041D\u0418\u0419 \u041F\u0420\u0415\u0414\u041C\u0415\u0422"
@@ -3196,8 +3257,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F TalkingItem (1) \u044D\u0442\u043E \u043C\u043E\u0439 Element 0"
@@ -3340,8 +3399,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u0430\u0439\u0434\u043B\u044E\u0441\u044C \u043D\u044F\u043C"
@@ -3524,8 +3581,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u043C\u044F\u0443"
@@ -3654,6 +3709,51 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &600194011
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 600194012}
+  - component: {fileID: 600194013}
+  m_Layer: 0
+  m_Name: StorageRooms
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &600194012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600194011}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 636658260}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &600194013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600194011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a379873c519f87d48ade28c2f2250d8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Rooms.StorageRooms
+  roomsParent: {fileID: 926558406}
 --- !u!1 &625181385
 GameObject:
   m_ObjectHideFlags: 0
@@ -3937,7 +4037,7 @@ GameObject:
   m_Component:
   - component: {fileID: 636658260}
   m_Layer: 0
-  m_Name: =======TECHNICAL========
+  m_Name: =======SINGLETONS========
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3960,11 +4060,11 @@ Transform:
   - {fileID: 772880290}
   - {fileID: 1665626310}
   - {fileID: 962221487}
-  - {fileID: 2029089189}
-  - {fileID: 2035143206}
+  - {fileID: 600194012}
   - {fileID: 1627560418}
   - {fileID: 246559946}
   - {fileID: 2143542938}
+  - {fileID: 391358564}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &637882127
@@ -4056,8 +4156,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u0430\u0439\u0434\u043B\u044E\u0441\u044C \u043D\u044F\u043C"
@@ -4541,11 +4639,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Management.GameFlowController
   config: {fileID: 11400000, guid: 29b3f058c10002f4fbe8eaa89ced4aa3, type: 2}
-  doorsContext: {fileID: 1665626311}
-  storageRooms: {fileID: 926558407}
-  playerContext: {fileID: 962221488}
-  crowdController: {fileID: 246559947}
-  timer: {fileID: 2143542939}
 --- !u!4 &783103261 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 329997458658456377, guid: e0528db010c7f5e469eab6738415e573, type: 3}
@@ -4910,8 +5003,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0437\u0430\u0435\u0431\u0430\u043B\u0441\u044F, \u0443 \u044D\u0442\u043E\u0433\u043E
@@ -5150,8 +5241,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0441\u043B\u043E\u043C\u0430\u043B\u0441\u044F"
@@ -5249,7 +5338,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 926558406}
-  - component: {fileID: 926558407}
   m_Layer: 0
   m_Name: StorageRooms
   m_TagString: Untagged
@@ -5276,18 +5364,6 @@ Transform:
   - {fileID: 1820272389}
   m_Father: {fileID: 1063797304}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &926558407
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 926558405}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a379873c519f87d48ade28c2f2250d8c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Rooms.StorageRooms
 --- !u!1 &938025316
 GameObject:
   m_ObjectHideFlags: 0
@@ -5725,8 +5801,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases:
   - picked up
   - dropped
@@ -5825,8 +5899,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u0430\u0439\u0434\u043B\u044E\u0441\u044C \u043D\u044F\u043C"
@@ -6009,8 +6081,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u043C\u044F\u0443"
@@ -6211,6 +6281,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036013638}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1042107064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1042107065}
+  - component: {fileID: 1042107066}
+  m_Layer: 0
+  m_Name: Bootstrapper
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1042107065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042107064}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 257932965}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1042107066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1042107064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e74b6aff9a04e46acbdbcdf06f7ece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Management.Bootstrapper
+  input: {fileID: 810636328}
+  doors: {fileID: 1665626311}
+  manager: {fileID: 772880291}
+  player: {fileID: 962221488}
+  storageRooms: {fileID: 600194013}
+  textDrawer: {fileID: 1627560417}
+  crowd: {fileID: 246559947}
+  timer: {fileID: 2143542939}
+  keys: {fileID: 391358565}
 --- !u!1 &1055009560
 GameObject:
   m_ObjectHideFlags: 0
@@ -6260,8 +6383,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443"
@@ -6635,8 +6756,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443 TalkingItem (5)"
@@ -6775,8 +6894,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0441\u043B\u043E\u043C\u0430\u043B\u0441\u044F"
@@ -7183,8 +7300,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0437\u0430\u0435\u0431\u0430\u043B\u0441\u044F, \u0443 \u044D\u0442\u043E\u0433\u043E
@@ -7802,8 +7917,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F TalkingItem (1) \u044D\u0442\u043E \u043C\u043E\u0439 Element 0"
@@ -8401,8 +8514,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443"
@@ -8580,8 +8691,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443 TalkingItem (5)"
@@ -9129,8 +9238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443 TalkingItem (5)"
@@ -9349,8 +9456,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u043C\u044F\u0443"
@@ -9613,8 +9718,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u042D\u0422\u041E \u041F\u041E\u0421\u041B\u0415\u0414\u041D\u0418\u0419 \u041F\u0420\u0415\u0414\u041C\u0415\u0422"
@@ -9840,8 +9943,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0441\u043B\u043E\u043C\u0430\u043B\u0441\u044F"
@@ -10192,8 +10293,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443"
@@ -10657,7 +10756,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e51caa7922769cd4aa88d9ae5a3d131d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMover
-  inputController: {fileID: 810636328}
   transform: {fileID: 1785084480}
   camera: {fileID: 330585546}
   walkableMask:
@@ -10680,10 +10778,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f76c3d4e54db2b441b105267d366dd7a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Player.ItemInteraction.InteractionSystem
-  activator:
-    inputController: {fileID: 810636328}
   dragger:
-    inputController: {fileID: 810636328}
     cameraTransform: {fileID: 330585546}
     pickUpDistance: 4
     forceFactor: 50
@@ -10693,8 +10788,6 @@ MonoBehaviour:
     minDistance: 1
     maxDistance: 4
     scrollSpeed: 0.4
-  inventory:
-    inputController: {fileID: 810636328}
   camera: {fileID: 330585545}
   raycastMask:
     serializedVersion: 2
@@ -10986,8 +11079,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0437\u0430\u0435\u0431\u0430\u043B\u0441\u044F, \u0443 \u044D\u0442\u043E\u0433\u043E
@@ -11205,8 +11296,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0441\u043B\u043E\u043C\u0430\u043B\u0441\u044F"
@@ -11344,8 +11433,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u0437\u0430\u0435\u0431\u0430\u043B\u0441\u044F, \u0443 \u044D\u0442\u043E\u0433\u043E
@@ -11703,12 +11790,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2029089188}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 636658260}
+  m_Father: {fileID: 257932965}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2029089190
 MonoBehaviour:
@@ -11774,12 +11861,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035143205}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 636658260}
+  m_Father: {fileID: 257932965}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2035143207
 MonoBehaviour:
@@ -11793,7 +11880,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 829c426b5a405b0438b279ee56a7adf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGameMenues
-  inputController: {fileID: 810636328}
   playerContex: {fileID: 962221488}
 --- !u!1 &2051160180
 GameObject:
@@ -11884,8 +11970,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u044F \u043B\u044E\u0431\u043B\u044E \u043C\u0430\u043C\u0443"
@@ -12101,8 +12185,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8baf678550c1b44878bf1ddf1a0ec0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.DialogSystem.TalkingItem
-  visuilizer: {fileID: 1627560417}
-  timer: {fileID: 2143542939}
   interactedPhrases: []
   idlePhrases:
   - "\u042D\u0422\u041E \u041F\u041E\u0421\u041B\u0415\u0414\u041D\u0418\u0419 \u041F\u0420\u0415\u0414\u041C\u0415\u0422"
@@ -12452,6 +12534,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1162632094}
   - {fileID: 1849004116}
+  - {fileID: 257932965}
   - {fileID: 636658260}
   - {fileID: 1808868119}
   - {fileID: 793284756}

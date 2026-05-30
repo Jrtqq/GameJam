@@ -6,29 +6,23 @@ namespace BlueBeard.Management.GameStates
 {
     public class ExplorationState : IGameState
     {
-        private GameFlowController controller;
         private GameStatesConfig config;
-        private CrowdVoice crowdController;
-        private ExploreTimer timer;
 
-        public ExplorationState(GameFlowController controller, CrowdVoice crowdController, ExploreTimer timer, GameStatesConfig config)
+        public ExplorationState(GameStatesConfig config)
         {
-            this.controller = controller;
-            this.crowdController = crowdController;
             this.config = config;
-            this.timer = timer;
         }
 
         public void OnEnter()
         {
-            timer.ResetSelf(config.ExplorationTime);
-            timer.gameObject.SetActive(true);
-            timer.Reached += OnTimeOut;
+            ExploreTimer.Instance.ResetSelf(config.ExplorationTime);
+            ExploreTimer.Instance.gameObject.SetActive(true);
+            ExploreTimer.Instance.Reached += OnTimeOut;
         }
 
         public void OnExit()
         {
-            timer.Reached -= OnTimeOut;
+            ExploreTimer.Instance.Reached -= OnTimeOut;
         }
 
         public void OnUpdate()
@@ -38,8 +32,8 @@ namespace BlueBeard.Management.GameStates
 
         private void OnTimeOut()
         {
-            timer.gameObject.SetActive(false);
-            controller.SwitchState<HidingState>();
+            ExploreTimer.Instance.gameObject.SetActive(false);
+            GameFlowController.Instance.SwitchState<HidingState>();
         }
     }
 }

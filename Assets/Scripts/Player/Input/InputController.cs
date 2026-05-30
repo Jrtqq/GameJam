@@ -2,43 +2,34 @@ using UnityEngine;
 
 namespace BlueBeard.Player.Input
 {
+    [DefaultExecutionOrder(-100)]
     public class InputController : MonoBehaviour
     {
+        public static InputController Instance;
+
         public InputActions Input { get; private set; }
-
-        private bool inited = false;
-
-        private void Awake()
-        {
-            if (inited == false)
-            {
-                TryInit();
-            }
-        }
 
         private void OnEnable()
         {
-            if (inited == false)
-                TryInit();
-            else
-                Input.Enable();
+            Input.Enable();
         }
 
         private void OnDisable()
         {
-            if (inited == true)
-                Input.Disable();
+            Input.Disable();
         }
 
-        public void TryInit()
+        public void Init()
         {
-            if (inited)
-                return;
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destoyed.");
+            }
+
+            Instance = this;
 
             Input = new();
-            Input.Enable();
-
-            inited = true;
         }
     }
 }

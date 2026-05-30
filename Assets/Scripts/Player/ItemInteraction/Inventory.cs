@@ -10,8 +10,6 @@ namespace BlueBeard.Player.ItemInteraction
     [Serializable]
     public class Inventory
     {
-        [SerializeField] InputController inputController;
-
         private InteractionSystem interactionSystem;
 
         private IStorable[] items;
@@ -20,6 +18,8 @@ namespace BlueBeard.Player.ItemInteraction
         public int Selected { get; private set; } = -1;
         public IStorable[] Items => items;
         public int Length => items.Length;
+
+        private InputController InputInstance => InputController.Instance;
 
         public void Init(InteractionSystem system)
         {
@@ -30,27 +30,25 @@ namespace BlueBeard.Player.ItemInteraction
 
         public void OnEnable()
         {
-            inputController.TryInit();
-
-            inputController.Input.Player.Interact.performed += OnInteractButton;
-            inputController.Input.Player.Scroll.performed += OnScroll;
-            inputController.Input.Player.Use.performed += UseItem;
-            inputController.Input.Player.Throw.performed += ThrowItem;
+            InputInstance.Input.Player.Interact.performed += OnInteractButton;
+            InputInstance.Input.Player.Scroll.performed += OnScroll;
+            InputInstance.Input.Player.Use.performed += UseItem;
+            InputInstance.Input.Player.Throw.performed += ThrowItem;
         }
 
         public void OnDisable()
         {
-            inputController.Input.Player.Interact.performed -= OnInteractButton;
-            inputController.Input.Player.Scroll.performed -= OnScroll;
-            inputController.Input.Player.Use.performed -= UseItem;
-            inputController.Input.Player.Throw.performed -= ThrowItem;
+            InputInstance.Input.Player.Interact.performed -= OnInteractButton;
+            InputInstance.Input.Player.Scroll.performed -= OnScroll;
+            InputInstance.Input.Player.Use.performed -= UseItem;
+            InputInstance.Input.Player.Throw.performed -= ThrowItem;
         }
 
         private void UseItem(InputAction.CallbackContext context)
         {
             if (Selected >= 0 && Selected < items.Length && items[Selected] != null)
             {
-                items[Selected].Use(GetNeededContext());
+                items[Selected].Use();
             }
         }
 
@@ -58,12 +56,11 @@ namespace BlueBeard.Player.ItemInteraction
         {
             if (Selected >= 0 && Selected < items.Length && items[Selected] != null)
             {
-                items[Selected].Throw(GetNeededContext());
+                items[Selected].Throw();
                 items[Selected] = null;
 
                 fullness--;
             }
-
         }
 
         private void OnInteractButton(InputAction.CallbackContext context)
@@ -73,7 +70,7 @@ namespace BlueBeard.Player.ItemInteraction
                 && fullness < items.Length)
             {
                 IStorable item = interactionSystem.Pointed as IStorable;
-                items[Array.IndexOf(items, null)] = item.Take(default);
+                items[Array.IndexOf(items, null)] = item.Take();
 
                 fullness++;
             }
@@ -81,7 +78,7 @@ namespace BlueBeard.Player.ItemInteraction
 
         private void OnScroll(InputAction.CallbackContext context)
         {
-            if (inputController.Input.Player.Click.IsPressed() == false)
+            if (InputInstance.Input.Player.Click.IsPressed() == false)
             {
                 Selected += (int)Mathf.Ceil(context.ReadValue<Vector2>().y);
 
@@ -90,14 +87,6 @@ namespace BlueBeard.Player.ItemInteraction
                 else if (Selected >= items.Length)
                     Selected = -1;
             }
-        }
-
-        private InteractionContext GetNeededContext()
-        {
-            return new()
-            {
-                Player = interactionSystem.PlayerContext
-            };
         }
     }
 }

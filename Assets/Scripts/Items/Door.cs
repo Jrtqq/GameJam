@@ -18,7 +18,7 @@ namespace BlueBeard.Items
 
         public event Action<object> Triggered;
 
-        public void Interact(InteractionContext ctx)
+        public void Interact()
         {
             if (Opened == false)
                 Open();

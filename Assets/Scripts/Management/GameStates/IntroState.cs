@@ -10,24 +10,18 @@ namespace BlueBeard.Management.GameStates
 {
     public class IntroState : IGameState
     {
-        private GameFlowController controller;
-        private DoorsContext doors;
         private GameStatesConfig config;
-        private StorageRooms storageRooms;
 
         private float gameStartTime;
 
-        public IntroState(GameFlowController controller, StorageRooms storageRooms, GameStatesConfig config, DoorsContext doors)
+        public IntroState(GameStatesConfig config)
         {
-            this.controller = controller;
-            this.storageRooms = storageRooms;
-            this.doors = doors;
             this.config = config;
         }
 
         public void OnEnter()
         {
-            foreach (Door door in doors.GetStorageDoors())
+            foreach (Door door in DoorsContext.Instance.GetStorageDoors())
             {
                 door.SetInteractionEnabled(false);
             }
@@ -37,7 +31,7 @@ namespace BlueBeard.Management.GameStates
 
         public void OnExit()
         {
-            foreach (Door door in doors.GetStorageDoors())
+            foreach (Door door in DoorsContext.Instance.GetStorageDoors())
             {
                 door.Triggered -= OnDoorTriggered;
             }
@@ -51,7 +45,7 @@ namespace BlueBeard.Management.GameStates
 
                 //light switching
 
-                foreach (Door door in doors.GetStorageDoors())
+                foreach (Door door in DoorsContext.Instance.GetStorageDoors())
                 {
                     door.SetInteractionEnabled(true);
 
@@ -64,8 +58,8 @@ namespace BlueBeard.Management.GameStates
         {
             if (door is Door d)
             {
-                storageRooms.ActivateRandomStorage(d.DoorConnection);
-                controller.SwitchState<ExplorationState>();
+                StorageRooms.Instance.ActivateRandomStorage(d.DoorConnection);
+                GameFlowController.Instance.SwitchState<ExplorationState>();
             }
         }
     }

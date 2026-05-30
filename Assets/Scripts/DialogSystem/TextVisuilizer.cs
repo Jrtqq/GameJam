@@ -6,6 +6,8 @@ namespace BlueBeard.DialogSystem
 {
     public class TextVisuilizer : MonoBehaviour
     {
+        public static TextVisuilizer Instance;
+
         [SerializeField] private RectTransform textCanvas;
         [SerializeField] private DialogAnimator animatorPrefab;
 
@@ -33,6 +35,17 @@ namespace BlueBeard.DialogSystem
 
                 instantiated.StartTexting(text);
             }
+        }
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destroyed");
+            }
+
+            Instance = this;
         }
     }
 }

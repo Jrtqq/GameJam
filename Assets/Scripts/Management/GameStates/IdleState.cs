@@ -10,23 +10,17 @@ namespace BlueBeard.Management.GameStates
 {
     public class IdleState : IGameState
     {
-        private GameFlowController controller;
-        private DoorsContext doors;
-        private StorageRooms storageRooms;
 
-        public IdleState(GameFlowController controller, StorageRooms storageRooms, DoorsContext doors)
+        public IdleState()
         {
-            this.controller = controller;
-            this.storageRooms = storageRooms;
-            this.doors = doors;
         }
 
         public void OnEnter()
         {
-            doors.RemoveRandomDoor();
-            storageRooms.DeactivateCurrent();
+            DoorsContext.Instance.RemoveRandomDoor();
+            StorageRooms.Instance.DeactivateCurrent();
 
-            foreach (Door door in doors.GetStorageDoors())
+            foreach (Door door in DoorsContext.Instance.GetStorageDoors())
             {
                 door.CloseManully();
 
@@ -36,7 +30,7 @@ namespace BlueBeard.Management.GameStates
 
         public void OnExit()
         {
-            foreach (Door door in doors.GetStorageDoors())
+            foreach (Door door in DoorsContext.Instance.GetStorageDoors())
             {
                 door.Triggered -= OnDoorTriggered;
             }
@@ -50,8 +44,8 @@ namespace BlueBeard.Management.GameStates
         {
             if (door is Door d)
             {
-                storageRooms.ActivateRandomStorage(d.DoorConnection);
-                controller.SwitchState<ExplorationState>();
+                StorageRooms.Instance.ActivateRandomStorage(d.DoorConnection);
+                GameFlowController.Instance.SwitchState<ExplorationState>();
             }
         }
     }

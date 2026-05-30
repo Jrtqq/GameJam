@@ -7,7 +7,7 @@ namespace BlueBeard.Items.System
     public interface IDraggable : IInteractable
     {
         Rigidbody GetRigidbody();
-        void PickUp(InteractionContext ctx);
-        void Drop(InteractionContext ctx);
+        void PickUp();
+        void Drop();
     }
 }

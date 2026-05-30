@@ -10,31 +10,25 @@ namespace BlueBeard.Management
 {
     public class GameFlowController : MonoBehaviour
     {
+        public static GameFlowController Instance;
+
         [SerializeField] private GameStatesConfig config;
-        [SerializeField] private DoorsContext doorsContext;
-        [SerializeField] private StorageRooms storageRooms;
-        [SerializeField] private PlayerContext playerContext;
-        [SerializeField] private CrowdVoice crowdController;
-        [SerializeField] private ExploreTimer timer;
 
         private IGameState[] states;
 
         private IGameState current;
 
-        private void Awake()
+        private void Start()
         {
             states = new IGameState[5]
             {
-                new IntroState(this, storageRooms, config, doorsContext),
-                new IdleState(this, storageRooms, doorsContext),
-                new ExplorationState(this, crowdController, timer, config),
-                new HidingState(this, config, playerContext, doorsContext),
-                new LoseState(this, config, playerContext)
+                new IntroState(config),
+                new IdleState(),
+                new ExplorationState(config),
+                new HidingState(config),
+                new LoseState(config)
             };
-        }
 
-        private void Start()
-        {
             SwitchState<IntroState>();
         }
 
@@ -55,6 +49,17 @@ namespace BlueBeard.Management
             current.OnEnter();
 
             Debug.Log(current.GetType());
+        }
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destroyed.");
+            }
+
+            Instance = this;
         }
     }
 }

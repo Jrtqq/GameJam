@@ -7,21 +7,13 @@ namespace BlueBeard.Management.Contexts
 {
     public class DoorsContext : MonoBehaviour
     {
+        public static DoorsContext Instance;
+
         [SerializeField] private List<Transform> storageEntrances;
 
         private List<Door> doors;
 
         [field:SerializeField] public Door SafeDoor { get; private set; }
-
-        private void Awake()
-        {
-            doors = new(storageEntrances.Count);
-
-            for (int i = 0; i < storageEntrances.Count; i++)
-            {
-                doors.Add(storageEntrances[i].GetComponentInChildren<Door>());
-            }
-        }
 
         public IEnumerable<Door> GetStorageDoors()
         {
@@ -40,6 +32,24 @@ namespace BlueBeard.Management.Contexts
 
             doors.RemoveAt(index);
             storageEntrances.RemoveAt(index);
+        }
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destroyed");
+            }
+
+            Instance = this;
+
+            doors = new(storageEntrances.Count);
+
+            for (int i = 0; i < storageEntrances.Count; i++)
+            {
+                doors.Add(storageEntrances[i].GetComponentInChildren<Door>());
+            }
         }
     }
 }

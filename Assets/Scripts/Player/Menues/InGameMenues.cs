@@ -8,21 +8,18 @@ namespace BlueBeard.Player.InGameMenues
 {
     public class InGameMenues : MonoBehaviour
     {
-        [SerializeField] private InputController inputController;
         [SerializeField] private PlayerContext playerContex;
 
         public event Action<bool> Paused;
 
         private void OnEnable()
         {
-            inputController.TryInit();
-
-            inputController.Input.Player.Pause.performed += OnPauseButton;
+            InputController.Instance.Input.Player.Pause.performed += OnPauseButton;
         }
 
         private void OnDisable()
         {
-            inputController.Input.Player.Pause.performed -= OnPauseButton;
+            InputController.Instance.Input.Player.Pause.performed -= OnPauseButton;
         }
 
         private void OnPauseButton(InputAction.CallbackContext context)

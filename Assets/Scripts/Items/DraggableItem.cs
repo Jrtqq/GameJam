@@ -13,12 +13,12 @@ namespace BlueBeard.Items
 
         public event Action<object> Triggered;
 
-        public void PickUp(InteractionContext ctx)
+        public void PickUp()
         {
             Triggered?.Invoke(true);
         }
 
-        public void Drop(InteractionContext ctx)
+        public void Drop()
         {
             Triggered?.Invoke(false);
         }

@@ -16,7 +16,6 @@ namespace BlueBeard.Player.ItemInteraction
         /// </summary>
 
         [Header("Dependencies and stuff")]
-        [SerializeField] private InputController inputController;
         [SerializeField] private Transform cameraTransform;
 
         [Header("Settings")]
@@ -42,18 +41,16 @@ namespace BlueBeard.Player.ItemInteraction
 
         public void OnEnable()
         {
-            inputController.TryInit();
-
-            inputController.Input.Player.Click.started += OnButtonDown;
-            inputController.Input.Player.Click.canceled += OnButtonUp;
-            inputController.Input.Player.Scroll.performed += Scroll;
+            InputController.Instance.Input.Player.Click.started += OnButtonDown;
+            InputController.Instance.Input.Player.Click.canceled += OnButtonUp;
+            InputController.Instance.Input.Player.Scroll.performed += Scroll;
         }
 
         public void OnDisable()
         {
-            inputController.Input.Player.Click.started -= OnButtonDown;
-            inputController.Input.Player.Click.canceled -= OnButtonUp;
-            inputController.Input.Player.Scroll.performed -= Scroll;
+            InputController.Instance.Input.Player.Click.started -= OnButtonDown;
+            InputController.Instance.Input.Player.Click.canceled -= OnButtonUp;
+            InputController.Instance.Input.Player.Scroll.performed -= Scroll;
         }
 
         public void FixedUpdate()
@@ -84,7 +81,7 @@ namespace BlueBeard.Player.ItemInteraction
                 && currentBody == null)
             {
                 currentItem = interactionSystem.Pointed as IDraggable;
-                currentItem.PickUp(default);
+                currentItem.PickUp();
 
                 currentBody = currentItem.GetRigidbody();
                 currentDistanceFromCamera = (currentBody.transform.position - cameraTransform.position).magnitude;
@@ -99,7 +96,9 @@ namespace BlueBeard.Player.ItemInteraction
 
         private void DropItem()
         {
-            currentItem.Drop(default);
+            Debug.Log(currentItem);
+
+            currentItem.Drop();
 
             currentBody = null;
             currentItem = null;
@@ -110,16 +109,8 @@ namespace BlueBeard.Player.ItemInteraction
             if (currentBody == null)
                 return;
 
-            float value = inputController.Input.Player.Scroll.ReadValue<Vector2>().y;
+            float value = InputController.Instance.Input.Player.Scroll.ReadValue<Vector2>().y;
             currentDistanceFromCamera = Mathf.Clamp(currentDistanceFromCamera + value * scrollSpeed, minDistance, maxDistance);
-        }
-
-        private InteractionContext GetNeededContext()
-        {
-            return new()
-            {
-                
-            };
         }
     }
 }

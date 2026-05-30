@@ -79,13 +79,5 @@ namespace BlueBeard.Player.ItemInteraction
         {
             dragger.FixedUpdate();
         }
-
-        public InteractionContext GetFullCountext()
-        {
-            return new InteractionContext()
-            {
-                Player = PlayerContext
-            };
-        }
     }
 }

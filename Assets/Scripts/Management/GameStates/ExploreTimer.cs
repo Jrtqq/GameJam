@@ -6,6 +6,8 @@ namespace BlueBeard.Management.GameStates
 {
     public class ExploreTimer : MonoBehaviour
     {
+        public static ExploreTimer Instance;
+
         [SerializeField] private float tickLength;
 
         public float Evaluated { get; private set; }
@@ -39,6 +41,17 @@ namespace BlueBeard.Management.GameStates
         {
             Evaluated = 0;
             Target = target;
+        }
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destroyed");
+            }
+
+            Instance = this;
         }
     }
 }

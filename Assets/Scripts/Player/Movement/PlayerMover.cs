@@ -9,7 +9,6 @@ namespace BlueBeard.Player.Movement
     public class PlayerMover : MonoBehaviour
     {
         [Header("Technical")]
-        [SerializeField] private InputController inputController;
         [SerializeField] private new Transform transform;
         [SerializeField] private new Transform camera;
         [SerializeField] private LayerMask walkableMask;
@@ -30,7 +29,7 @@ namespace BlueBeard.Player.Movement
         private Vector3 horizontalVelocity = Vector3.zero;
         private float pitch = 0;
 
-        private InputActions.PlayerActions Input => inputController.Input.Player;
+        private InputActions.PlayerActions Input => InputController.Instance.Input.Player;
 
         private void Awake()
         {
@@ -44,8 +43,6 @@ namespace BlueBeard.Player.Movement
 
         private void OnEnable()
         {
-            inputController.TryInit();
-
             Input.Jump.performed += OnJump;
         }
 

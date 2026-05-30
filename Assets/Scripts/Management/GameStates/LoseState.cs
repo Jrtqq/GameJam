@@ -8,23 +8,19 @@ namespace BlueBeard.Management.GameStates
 {
     public class LoseState : IGameState
     {
-        private GameFlowController controller;
         private GameStatesConfig config;
-        private PlayerContext playerContext;
 
-        public LoseState(GameFlowController controller, GameStatesConfig config, PlayerContext playerContext)
+        public LoseState(GameStatesConfig config)
         {
-            this.controller = controller;
             this.config = config;
-            this.playerContext = playerContext;
         }
 
         public void OnEnter()
         {
-            Vector3 currentCameraPos = playerContext.CameraTransform.position;
-            playerContext.CameraTransform.position = new(currentCameraPos.x, config.DeadHeadY, currentCameraPos.z);
+            Vector3 currentCameraPos = PlayerContext.Instance.CameraTransform.position;
+            PlayerContext.Instance.CameraTransform.position = new(currentCameraPos.x, config.DeadHeadY, currentCameraPos.z);
 
-            playerContext.DisablePlayer();
+            PlayerContext.Instance.DisablePlayer();
         }
 
         public void OnExit()

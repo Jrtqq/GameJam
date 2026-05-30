@@ -13,9 +13,6 @@ namespace BlueBeard.DialogSystem
         private const float IdlePhrasesStart = 0.03f;
         private const float IdlePhrasesEnd = 0.7f;
 
-        [SerializeField] private TextVisuilizer visuilizer;
-        [SerializeField] private ExploreTimer timer;
-
         
         [Tooltip("On actions that return bool value, defining what type of action was performed (like picked up or dropped) method will split this array in half. First half will be used with true value, second - with false.")]
         [SerializeField] private string[] interactedPhrases;
@@ -67,8 +64,8 @@ namespace BlueBeard.DialogSystem
         private void Update()
         {
             if (inSafeRoom == false
-                && 1 - timer.Remaining > IdlePhrasesStart 
-                && 1 - timer.Remaining < IdlePhrasesEnd 
+                && 1 - ExploreTimer.Instance.Remaining > IdlePhrasesStart 
+                && 1 - ExploreTimer.Instance.Remaining < IdlePhrasesEnd 
                 && idlePhrases.Length > 0
                 && UnityEngine.Random.value <= IdleTalkChance)
             {
@@ -80,7 +77,7 @@ namespace BlueBeard.DialogSystem
         {
             if (CanSpeak)
             {
-                visuilizer.Send(text, transform);
+                TextVisuilizer.Instance.Send(text, transform);
                 canSpeakTime = Time.time + Cooldown;
 
                 return true;
@@ -94,23 +91,23 @@ namespace BlueBeard.DialogSystem
             switch (@event)
             {
                 case EventForSpeaking.StorageOpened:
-                    visuilizer.Send(OnStorageOpened, transform);
+                    TextVisuilizer.Instance.Send(OnStorageOpened, transform);
                     OnStorageOpened = null;
                     break;
                 case EventForSpeaking.PlayerLeftRoom:
-                    visuilizer.Send(OnPlayerLeftRoom, transform);
+                    TextVisuilizer.Instance.Send(OnPlayerLeftRoom, transform);
                     OnPlayerLeftRoom = null;
                     break;
                 case EventForSpeaking.LowTimer:
-                    visuilizer.Send(OnLowTimer, transform);
+                    TextVisuilizer.Instance.Send(OnLowTimer, transform);
                     OnLowTimer = null;
                     break;
                 case EventForSpeaking.TimeOut:
-                    visuilizer.Send(OnTimeOut, transform);
+                    TextVisuilizer.Instance.Send(OnTimeOut, transform);
                     OnTimeOut = null;
                     break;
                 case EventForSpeaking.SafeRoomRelocation:
-                    visuilizer.Send(OnSafeRoom, transform);
+                    TextVisuilizer.Instance.Send(OnSafeRoom, transform);
                     OnSafeRoom = null;
                     break;
             }
@@ -122,7 +119,7 @@ namespace BlueBeard.DialogSystem
         {
             if (item is IActivatable)
             {
-                visuilizer.Send(interactedPhrases[UnityEngine.Random.Range(0, idlePhrases.Length)], transform);
+                TextVisuilizer.Instance.Send(interactedPhrases[UnityEngine.Random.Range(0, idlePhrases.Length)], transform);
                 canSpeakTime = Time.time + Cooldown;
             }
             else if (item is bool v && interactedPhrases.Length > 1)
@@ -131,7 +128,7 @@ namespace BlueBeard.DialogSystem
                     ? interactedPhrases.AsSpan(0, interactedPhrases.Length / 2) 
                     : interactedPhrases.AsSpan(interactedPhrases.Length / 2);
 
-                visuilizer.Send(half[UnityEngine.Random.Range(0, half.Length)], transform);
+                TextVisuilizer.Instance.Send(half[UnityEngine.Random.Range(0, half.Length)], transform);
                 canSpeakTime = Time.time + Cooldown;
             }
         }

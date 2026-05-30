@@ -1,23 +1,22 @@
-using System.Collections.Generic;
 using System;
-using UnityEngine;
+using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace BlueBeard.Rooms
 {
     public class StorageRooms : MonoBehaviour
     {
+        public static StorageRooms Instance;
+
+        [SerializeField] private Transform roomsParent;
+
         public Room Current => rooms[currentIndex];
 
         public event Action<bool> Activated;
 
         private List<Room> rooms;
         private int currentIndex = -1;
-
-        private void Awake()
-        {
-            rooms = GetComponentsInChildren<Room>(true).ToList();
-        }
 
         public void ActivateRandomStorage(Transform doorConnection)
         {
@@ -43,6 +42,19 @@ namespace BlueBeard.Rooms
 
             currentIndex = -1;
             Activated?.Invoke(false);
+        }
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destoyed.");
+            }
+
+            Instance = this;
+
+            rooms = roomsParent.GetComponentsInChildren<Room>(true).ToList();
         }
     }
 }

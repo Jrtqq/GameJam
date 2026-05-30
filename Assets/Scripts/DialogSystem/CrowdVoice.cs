@@ -7,9 +7,7 @@ namespace BlueBeard.DialogSystem
 {
     public class CrowdVoice : MonoBehaviour
     {
-        [SerializeField] private PlayerContext playerContext;
-        [SerializeField] private StorageRooms storageRooms;
-        [SerializeField] private ExploreTimer timer;
+        public static CrowdVoice Instance;
 
         [SerializeField] private int onStorageOpenSpeakerCount = 5;
         [SerializeField] private float exitRoomHint = 0.5f;
@@ -26,22 +24,22 @@ namespace BlueBeard.DialogSystem
 
         private void OnEnable()
         {
-            storageRooms.Activated += OnStorageStateChanged;
-            playerContext.RoomChanged += OnPlayerChangedRoom;
+            StorageRooms.Instance.Activated += OnStorageStateChanged;
+            PlayerContext.Instance.RoomChanged += OnPlayerChangedRoom;
         }
 
         private void OnDisable()
         {
-            storageRooms.Activated -= OnStorageStateChanged;
-            playerContext.RoomChanged -= OnPlayerChangedRoom;
+            StorageRooms.Instance.Activated -= OnStorageStateChanged;
+            PlayerContext.Instance.RoomChanged -= OnPlayerChangedRoom;
         }
 
         private void OnStorageStateChanged(bool value)
         {
             if (value)
             {
-                timer.Tick += SecondPassed;
-                crowdParent = storageRooms.Current.CrowdParent;
+                ExploreTimer.Instance.Tick += SecondPassed;
+                crowdParent = StorageRooms.Instance.Current.CrowdParent;
 
                 int speakers = Mathf.Clamp(onStorageOpenSpeakerCount, 0, crowdParent.childCount);
 
@@ -62,7 +60,7 @@ namespace BlueBeard.DialogSystem
                 return;
 
             if (room == RoomType.None
-                && timer.Evaluated / timer.Target < exitRoomHint
+                && ExploreTimer.Instance.Evaluated / ExploreTimer.Instance.Target < exitRoomHint
                 && playerLeftRoomCount < 1
                 && loop < 2)
             {
@@ -76,7 +74,7 @@ namespace BlueBeard.DialogSystem
         {
             playerLeftRoomCount = 0;
             crowdParent = null;
-            timer.Tick -= SecondPassed;
+            ExploreTimer.Instance.Tick -= SecondPassed;
             wasHideHint = false;
             wasHurryHint = false;
 
@@ -98,6 +96,19 @@ namespace BlueBeard.DialogSystem
                 crowdParent.GetChild(Random.Range(0, crowdParent.childCount)).GetComponent<TalkingItem>().Speak(EventForSpeaking.LowTimer);
                 wasHurryHint = true;
             }
+        }
+
+
+
+        public void Init()
+        {
+            if (Instance != null)
+            {
+                Destroy(Instance);
+                Debug.LogWarning("Singleton instance destroyed");
+            }
+
+            Instance = this;
         }
     }
 }
