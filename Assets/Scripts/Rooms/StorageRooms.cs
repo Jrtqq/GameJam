@@ -1,7 +1,10 @@
+using BlueBeard.Management.GameStates;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using UnityEngine;
+using static UnityEngine.Rendering.STP;
 
 namespace BlueBeard.Rooms
 {
@@ -25,6 +28,7 @@ namespace BlueBeard.Rooms
                 currentIndex = UnityEngine.Random.Range(0, rooms.Count);
 
                 Current.gameObject.SetActive(true);
+
                 Current.transform.rotation = doorConnection.rotation;
                 Current.transform.position = doorConnection.position + (Current.transform.position - Current.RoomConnectionPosition);
 
@@ -49,7 +53,7 @@ namespace BlueBeard.Rooms
             if (Instance != null)
             {
                 Destroy(Instance);
-                Debug.LogWarning("Singleton instance destoyed.");
+                UnityEngine.Debug.LogWarning("Singleton instance destoyed.");
             }
 
             Instance = this;

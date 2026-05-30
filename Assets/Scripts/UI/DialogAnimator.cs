@@ -35,13 +35,13 @@ namespace BlueBeard.UI
 
             if (Time.time > nextResetTime)
             {
-                //Debug.Log($"<color=green>{transform} is resseting</color>");
+                //Debug.Log($"<color=green>{Transform} is resseting</color>");
 
                 ResetSelf();
                 return;
             }
 
-            //Debug.Log($"<color=green>{transform} performs update</color>");
+            //Debug.Log($"<color=green>{Transform} performs update</color>");
 
             MoveTextPosition();
 
@@ -65,7 +65,7 @@ namespace BlueBeard.UI
 
         public void StartTexting(string target)
         {
-            //Debug.Log($"<color=green>{transform} got text: {target}</color>");
+            //Debug.Log($"<color=green>{Transform} got text: {target}</color>");
 
             text.text = "";
             currentTarget = target;

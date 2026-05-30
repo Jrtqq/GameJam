@@ -15,8 +15,6 @@ namespace BlueBeard.NPC
 
         private void OnTriggerEnter(Collider other)
         {
-            Debug.Log(other.TryGetComponent(out LoreItem _));
-
             if (other.TryGetComponent(out LoreItem item))
             {
                 TextVisuilizer.Instance.Send(item.NpcText, transform);

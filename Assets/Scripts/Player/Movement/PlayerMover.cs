@@ -1,4 +1,5 @@
 using BlueBeard.Player.Input;
+using BlueBeard.Player.Scales.Effects;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,6 +16,7 @@ namespace BlueBeard.Player.Movement
 
         [Header("Parameters")]
         [SerializeField] private float speed = 12;
+        [SerializeField] private float speedDebuff = 6;
         [SerializeField] private float moveLerpRatio = 0.2f;
         [SerializeField] private float jumpForce = 3;
         [SerializeField] private float sensitivity = 0.7f;
@@ -80,7 +82,7 @@ namespace BlueBeard.Player.Movement
 
         private void HandleMovement()
         {
-            Vector3 move = Input.Move.ReadValue<Vector2>() * speed;
+            Vector3 move = Input.Move.ReadValue<Vector2>() * (speed - speedDebuff * FearValueProxy.IntensityValue);
             move = transform.forward * move.y + transform.right * move.x;
 
             if (controller.isGrounded && verticalVelocity.y < 0)

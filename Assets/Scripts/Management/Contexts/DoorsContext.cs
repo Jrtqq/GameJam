@@ -10,10 +10,13 @@ namespace BlueBeard.Management.Contexts
         public static DoorsContext Instance;
 
         [SerializeField] private List<Transform> storageEntrances;
-
-        private List<Door> doors;
+        [SerializeField] private GameObject fakeFinalDoor;
+        [SerializeField] private GameObject realFinalDoor;
 
         [field:SerializeField] public Door SafeDoor { get; private set; }
+        [field: SerializeField] public FinalDoor FinalDoor { get; private set; }
+
+        private List<Door> doors;
 
         public IEnumerable<Door> GetStorageDoors()
         {
@@ -50,6 +53,12 @@ namespace BlueBeard.Management.Contexts
             {
                 doors.Add(storageEntrances[i].GetComponentInChildren<Door>());
             }
+        }
+
+        public void ActivateFinalDoor()
+        {
+            fakeFinalDoor.SetActive(false);
+            realFinalDoor.SetActive(true);
         }
     }
 }

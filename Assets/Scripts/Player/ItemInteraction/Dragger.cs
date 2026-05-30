@@ -96,8 +96,6 @@ namespace BlueBeard.Player.ItemInteraction
 
         private void DropItem()
         {
-            Debug.Log(currentItem);
-
             currentItem.Drop();
 
             currentBody = null;

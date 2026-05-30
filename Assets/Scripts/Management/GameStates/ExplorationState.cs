@@ -1,6 +1,5 @@
 using BlueBeard.Congiguration;
-using BlueBeard.DialogSystem;
-using UnityEngine;
+using System.Diagnostics;
 
 namespace BlueBeard.Management.GameStates
 {

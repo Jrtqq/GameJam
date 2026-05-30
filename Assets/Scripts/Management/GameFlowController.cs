@@ -1,15 +1,15 @@
+using BlueBeard.Congiguration;
+using BlueBeard.Management.GameStates;
+using System;
 using System.Linq;
 using UnityEngine;
-using BlueBeard.Management.GameStates;
-using BlueBeard.Management.Contexts;
-using BlueBeard.Congiguration;
-using BlueBeard.DialogSystem;
-using BlueBeard.Rooms;
 
 namespace BlueBeard.Management
 {
     public class GameFlowController : MonoBehaviour
     {
+        public const int MaxLoopCount = 4;
+
         public static GameFlowController Instance;
 
         [SerializeField] private GameStatesConfig config;
@@ -17,6 +17,12 @@ namespace BlueBeard.Management
         private IGameState[] states;
 
         private IGameState current;
+        private int loopCount;
+
+        public int LoopCount => loopCount;
+
+        public event Action<IGameState> StateChanged;
+        public event Action<int> LoopStarted;
 
         private void Start()
         {
@@ -48,7 +54,14 @@ namespace BlueBeard.Management
             current = newState;
             current.OnEnter();
 
+            StateChanged?.Invoke(current);
             Debug.Log(current.GetType());
+        }
+
+        public void StartNewLoop()
+        {
+            ++loopCount;
+            LoopStarted?.Invoke(loopCount);
         }
 
         public void Init()

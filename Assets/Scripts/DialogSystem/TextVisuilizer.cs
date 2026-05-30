@@ -15,19 +15,19 @@ namespace BlueBeard.DialogSystem
 
         public void Send(string text, Transform transform)
         {
-            //Debug.Log($"<color=red>{transform.name} SENT: {text}</color>");
+            //Debug.Log($"<color=red>{Transform.name} SENT: {text}</color>");
 
             if (text == null || text.Length <= 0)
                 return;
 
             if (pool.TryGetValue(transform, out DialogAnimator animator))
             {
-                //Debug.Log($"<color=red>dictionary already exists for {transform.name}</color>");
+                //Debug.Log($"<color=red>dictionary already exists for {Transform.name}</color>");
                 animator.StartTexting(text);
             }
             else
             {
-                //Debug.Log($"<color=red>creating dictionary for {transform.name}</color>");
+                //Debug.Log($"<color=red>creating dictionary for {Transform.name}</color>");
                 DialogAnimator instantiated = Instantiate(animatorPrefab, textCanvas, false);
 
                 instantiated.Init(transform, textCanvas, Camera.main);

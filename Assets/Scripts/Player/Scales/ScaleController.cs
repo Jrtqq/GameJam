@@ -1,3 +1,6 @@
+using BlueBeard.Management;
+using BlueBeard.Management.Contexts;
+using BlueBeard.Management.GameStates;
 using UnityEngine;
 
 namespace BlueBeard.Player.Scales
@@ -10,9 +13,19 @@ namespace BlueBeard.Player.Scales
 
         private void Awake()
         {
-            Fear = new Fear();
+            Fear = new Fear(this);
             Compassion = new Compassion();
             Determination = new Determination();
+        }
+
+        private void OnEnable()
+        {
+            GameFlowController.Instance.StateChanged += OnGameStateChanged;
+        }
+
+        private void OnDisable()
+        {
+            GameFlowController.Instance.StateChanged -= OnGameStateChanged;
         }
 
         public void Add(Scales type, float value)
@@ -20,8 +33,7 @@ namespace BlueBeard.Player.Scales
             switch (type)
             {
                 case Scales.Fear:
-                    Fear.Value += value;
-                    Debug.Log(Fear.Value);
+                    Fear.Value = Fear._value + value;
                     break;
                 case Scales.Compassion:
                     Compassion.Value += value;
@@ -29,6 +41,18 @@ namespace BlueBeard.Player.Scales
                 case Scales.Determination:
                     Determination.Value += value;
                     break;
+            }
+        }
+
+        private void OnGameStateChanged(IGameState state)
+        {
+            if (state is IdleState)
+            {
+                Fear.Value = 0.2f;
+            }
+            else if (state is FinalRoomState)
+            {
+                Fear.Value = 0.5f;
             }
         }
     }

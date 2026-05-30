@@ -20,6 +20,7 @@ namespace BlueBeard.Management
         [SerializeField] private CrowdVoice crowd;
         [SerializeField] private ExploreTimer timer;
         [SerializeField] private Keys keys;
+        [SerializeField] private Ded ded;
 
         private void Awake()
         {
@@ -32,6 +33,7 @@ namespace BlueBeard.Management
             crowd.Init();
             timer.Init();
             keys.Init();
+            ded.Init();
         }
     }
 }

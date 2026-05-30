@@ -1,3 +1,5 @@
+using BlueBeard.Management;
+using BlueBeard.Management.GameStates;
 using System;
 using UnityEngine;
 
@@ -5,7 +7,10 @@ namespace BlueBeard.Player.Scales
 {
     public class Fear : IScale
     {
-        private float _value = 0;
+        private float maxDeterminationReduce = 0.5f;
+
+        public float _value = 0;
+        private ScaleController controller;
 
         public event Action<float> Changed;
 
@@ -13,13 +18,18 @@ namespace BlueBeard.Player.Scales
         {
             get
             {
-                return _value;
+                return _value - Mathf.Min(maxDeterminationReduce * controller.Determination.Value, _value);
             }
             set
             {
                 _value = Mathf.Clamp(value, 0, 1);
-                Changed?.Invoke(_value);
+                Changed?.Invoke(Value);
             }
+        }
+
+        public Fear(ScaleController controller)
+        {
+            this.controller = controller;
         }
     }
 }

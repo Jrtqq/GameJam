@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace BlueBeard.Player.Input
 {
-    [DefaultExecutionOrder(-100)]
     public class InputController : MonoBehaviour
     {
         public static InputController Instance;

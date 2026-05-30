@@ -1,3 +1,4 @@
+using BlueBeard.Management;
 using BlueBeard.Management.Contexts;
 using BlueBeard.Management.GameStates;
 using BlueBeard.Rooms;
@@ -19,8 +20,6 @@ namespace BlueBeard.DialogSystem
         private int playerLeftRoomCount = 0;
         private bool wasHurryHint = false;
         private bool wasHideHint = false;
-
-        private int loop = 0;
 
         private void OnEnable()
         {
@@ -62,7 +61,7 @@ namespace BlueBeard.DialogSystem
             if (room == RoomType.None
                 && ExploreTimer.Instance.Evaluated / ExploreTimer.Instance.Target < exitRoomHint
                 && playerLeftRoomCount < 1
-                && loop < 2)
+                && GameFlowController.Instance.LoopCount < 2)
             {
                 crowdParent.GetChild(Random.Range(0, crowdParent.childCount)).GetComponent<TalkingItem>().Speak(EventForSpeaking.PlayerLeftRoom);
 
@@ -77,8 +76,6 @@ namespace BlueBeard.DialogSystem
             ExploreTimer.Instance.Tick -= SecondPassed;
             wasHideHint = false;
             wasHurryHint = false;
-
-            loop++;
         }
 
         private void SecondPassed(float remainingPercentage)

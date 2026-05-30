@@ -18,12 +18,15 @@ namespace BlueBeard.Management.GameStates
 
         public void OnEnter()
         {
+            Ded.Instance.Transform.position = config.DedStartingPosition;
+            Ded.Instance.gameObject.SetActive(true);
             dedPosition = config.DedStartingPosition;
             timeEvaluated = 0;
         }
 
         public void OnExit()
         {
+            Ded.Instance.Transform.gameObject.SetActive(false);
         }
 
         public void OnUpdate()
@@ -42,12 +45,13 @@ namespace BlueBeard.Management.GameStates
 
         private void ProcessDed()
         {
-            Vector3 delta = PlayerContext.Instance.Position - dedPosition;
+            Vector3 delta = config.DedTargetPosition - dedPosition;
             dedPosition += config.DedSpeed * Time.deltaTime * delta.normalized;
+            Ded.Instance.Transform.position = dedPosition;
 
             if (PlayerContext.Instance.CurrentRoom == Rooms.RoomType.Safe && DoorsContext.Instance.SafeDoor.Opened == false)
                 return;
-            else if (delta.sqrMagnitude <= config.DedDeathDistance * config.DedDeathDistance)
+            else if ((PlayerContext.Instance.Position - dedPosition).sqrMagnitude <= config.DedDeathDistance * config.DedDeathDistance)
                 GameFlowController.Instance.SwitchState<LoseState>();
         }
     }

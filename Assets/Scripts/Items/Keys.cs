@@ -5,6 +5,8 @@ namespace BlueBeard.Items
 {
     public class Keys : MonoBehaviour
     {
+        public const int KeysToComplete = 3;
+
         public static Keys Instance;
 
         public int Count { get; private set; }
