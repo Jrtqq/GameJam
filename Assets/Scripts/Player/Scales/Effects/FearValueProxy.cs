@@ -1,6 +1,7 @@
 using BlueBeard.Management;
 using BlueBeard.Management.GameStates;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace BlueBeard.Player.Scales.Effects
 {
@@ -11,13 +12,14 @@ namespace BlueBeard.Player.Scales.Effects
 
         [SerializeField] private float lerpSpeed = 5;
 
-        private bool isHiding = false;
-
         [field:SerializeField] public static float IntensityValue { get; private set; }
-        [field: SerializeField] public static float HidingMultiplier { get; private set; }
+        [field: SerializeField] public static bool Hiding { get; private set; }
 
         private void OnEnable()
         {
+            IntensityValue = 0;
+            Hiding = false;
+
             GameFlowController.Instance.StateChanged += OnGameStateChanged;
         }
 
@@ -28,7 +30,7 @@ namespace BlueBeard.Player.Scales.Effects
 
         private void Update()
         {
-            if (isHiding)
+            if (Hiding)
             {
                 IntensityValue = Mathf.Lerp(
                     IntensityValue,
@@ -44,13 +46,11 @@ namespace BlueBeard.Player.Scales.Effects
                     lerpSpeed * Time.deltaTime
                     );
             }
-
-            HidingMultiplier = Mathf.Lerp(HidingMultiplier, isHiding ? 1 : 0, lerpSpeed * Time.deltaTime);
         }
 
         private void OnGameStateChanged(IGameState state)
         {
-            isHiding = state is HidingState;
+            Hiding = state is HidingState;
         }
     }
 }

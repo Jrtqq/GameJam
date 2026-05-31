@@ -1,5 +1,18 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2624350273117883346
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10
 --- !u!21 &2100000
 Material:
   serializedVersion: 8
@@ -7,8 +20,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: HorrorDistortionMaterial
-  m_Shader: {fileID: 4800000, guid: 9f39e81238592ba4881277ebb7ecbd79, type: 3}
+  m_Name: VignetteMaterial
+  m_Shader: {fileID: 4800000, guid: 558861a18ac94fa43922431da25e0047, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -20,7 +33,7 @@ Material:
   stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
-  m_LockedProperties: 
+  m_LockedProperties: _Intensity
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -46,6 +59,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrainTexture:
+        m_Texture: {fileID: 2800000, guid: 8b637b3bc45ad724588f331c1591cafd, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -85,82 +102,63 @@ Material:
     - _AddPrecomputedVelocity: 0
     - _AlphaClip: 0
     - _AlphaToMask: 0
-    - _Amp: 0.2
-    - _AmpX: 0.1
-    - _AmpY: 0.1
-    - _AmpZ: 0.1
-    - _Amplitude: 1
-    - _BaseRotation: 0
-    - _BaseX: 0
-    - _BaseY: 0
-    - _BaseZ: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BumpScale: 1
+    - _CenterAmplitude: 0.02
+    - _CenterSpeed: 0.47
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
-    - _Distortion: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Intensity: 0
+    - _GrainFPS: 18
+    - _GrainIntensity: 0.0042260885
+    - _GrainResponse: 0.61
+    - _GrainSize: 1.61
+    - _GrainVignette: 2
+    - _GrainVignetteBoost: 0.19
+    - _Intensity: 0.08452177
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _Perspective: 1
-    - _Phase: 0
-    - _PhaseX: 0.17
-    - _PhaseY: 0.21
-    - _PhaseZ: 0.6
+    - _PulseAmp: 0.027
+    - _PulseSpeed: 0.55
     - _QueueOffset: 0
+    - _Radius: 0
     - _ReceiveShadows: 1
-    - _RecurDistance: 3
-    - _RotX: 1
-    - _RotY: 1
-    - _RotZ: 1
-    - _SinLength: 0.08
-    - _SinSpeedX: 1.3
-    - _SinSpeedY: 1.1
-    - _Smoothness: 0.5
+    - _RoundAmp: 0.049
+    - _RoundSpeed: 0
+    - _Roundness: 0.55
+    - _RoundnessAmplitude: 0.03
+    - _RoundnessSpeed: 0.42
+    - _Smoothness: 0.81
     - _SmoothnessTextureChannel: 0
+    - _Softness: 1.34
+    - _SoftnessAmplitude: 0.1
+    - _SoftnessSpeed: 0.14
     - _SpecularHighlights: 1
-    - _Speed: 1.15
-    - _SpeedX: 0.92
-    - _SpeedY: 1.06
-    - _SpeedZ: 0.85
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
-    - _StretchX: -0
-    - _StretchY: -0
     - _Surface: 0
-    - _WaveStrength: 0.02
+    - _WanderAmp: 0.0108
+    - _WanderSpeed: 0.59
     - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Center: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _Color: {r: 0, g: 0, b: 0, a: 0.9647059}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _VignetteColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!114 &1708435449284220884
-MonoBehaviour:
-  m_ObjectHideFlags: 11
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
-  version: 10

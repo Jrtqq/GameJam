@@ -2,10 +2,11 @@ using BlueBeard.Player.Scales.Effects;
 using UnityEngine;
 
 [DefaultExecutionOrder(-1000)]
-public sealed  class HorrorShaderVariablesDriver : MonoBehaviour
+public sealed  class ShadersVariablesDriver : MonoBehaviour
 {
     [SerializeField] private FearValueProxy proxy;
-    [SerializeField] private Material targetMaterial;
+    [SerializeField] private Material distortion;
+    [SerializeField] private Material grainVignette;
 
     [SerializeField] private float amplitude = -0.24f;
     [SerializeField] private float smoothTime = 0.12f;
@@ -18,6 +19,9 @@ public sealed  class HorrorShaderVariablesDriver : MonoBehaviour
     private static readonly int StretchXID = Shader.PropertyToID("_StretchX");
     private static readonly int StretchYID = Shader.PropertyToID("_StretchY");
     private static readonly int IntensityID = Shader.PropertyToID("_Intensity");
+    private static readonly int GrainIntensity = Shader.PropertyToID("_GrainIntensity");
+
+    private float grain;
 
     private float defaultFov;
 
@@ -47,9 +51,19 @@ public sealed  class HorrorShaderVariablesDriver : MonoBehaviour
         _xValue = Mathf.SmoothDamp(_xValue, xTarget, ref _xVelocity, smoothTime);
         _yValue = Mathf.SmoothDamp(_yValue, yTarget, ref _yVelocity, smoothTime);
 
-        targetMaterial.SetFloat(StretchXID, _xValue);
-        targetMaterial.SetFloat(StretchYID, _yValue);
+        distortion.SetFloat(StretchXID, _xValue);
+        distortion.SetFloat(StretchYID, _yValue);
 
-        targetMaterial.SetFloat(IntensityID, FearValueProxy.IntensityValue);
+
+        if (FearValueProxy.Hiding == false)
+            grain = Mathf.Lerp(0, 0.05f, FearValueProxy.IntensityValue);
+        else
+            grain = Mathf.Lerp(grain, FearValueProxy.IntensityValue, smoothTime);
+
+        grainVignette.SetFloat(GrainIntensity, grain);
+
+
+        distortion.SetFloat(IntensityID, FearValueProxy.IntensityValue);
+        grainVignette.SetFloat(IntensityID, FearValueProxy.IntensityValue);
     }
 }
