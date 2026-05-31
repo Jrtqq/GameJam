@@ -1,15 +1,24 @@
 using BlueBeard.Items.System;
-using BlueBeard.Management.Contexts;
 using BlueBeard.Player.Input;
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace BlueBeard.Player.ItemInteraction
 {
     [Serializable]
     public class Inventory
     {
+        [Header("Visualization")]
+        [SerializeField] private RectTransform imageTransform;
+        [SerializeField] private AnimationCurve pullCurve;
+        [SerializeField] private Sprite emptyHandSprite;
+        [SerializeField] private float pullDuration;
+        [SerializeField] private Vector2 start;
+        [SerializeField] private Vector2 end;
+
         private InteractionSystem interactionSystem;
 
         private IStorable[] items;
@@ -19,7 +28,12 @@ namespace BlueBeard.Player.ItemInteraction
         public IStorable[] Items => items;
         public int Length => items.Length;
 
+        public event Action<int> SelectedChanged;
+        public event Action<int, Sprite> CellChanged;
+
         private InputController InputInstance => InputController.Instance;
+
+        private Coroutine handAnimation;
 
         public void Init(InteractionSystem system)
         {
@@ -60,6 +74,10 @@ namespace BlueBeard.Player.ItemInteraction
                 items[Selected] = null;
 
                 fullness--;
+
+                CellChanged?.Invoke(Selected, null);
+
+                StartHandAnimation();
             }
         }
 
@@ -69,10 +87,16 @@ namespace BlueBeard.Player.ItemInteraction
                 && interactionSystem.Pointed is IStorable
                 && fullness < items.Length)
             {
+                int freeIndex = Array.IndexOf(items, null);
                 IStorable item = interactionSystem.Pointed as IStorable;
-                items[Array.IndexOf(items, null)] = item.Take();
 
+                items[freeIndex] = item.Take();
                 fullness++;
+
+                CellChanged?.Invoke(freeIndex, item.GetInfo().Sprite);
+
+                if (freeIndex == Selected)
+                    StartHandAnimation();
             }
         }
 
@@ -80,13 +104,50 @@ namespace BlueBeard.Player.ItemInteraction
         {
             if (InputInstance.Input.Player.Click.IsPressed() == false)
             {
+                Sprite previous = Selected != -1 ? items[Selected]?.GetInfo().Sprite : null;
+
                 Selected += (int)Mathf.Ceil(context.ReadValue<Vector2>().y);
 
                 if (Selected < -1)
                     Selected = items.Length - 1;
                 else if (Selected >= items.Length)
                     Selected = -1;
+
+                SelectedChanged?.Invoke(Selected);
+
+                
+                Sprite current = Selected != -1 ? items[Selected]?.GetInfo().Sprite : null;
+
+                if (current != previous)
+                    StartHandAnimation();
             }
+        }
+
+
+
+        private void StartHandAnimation()
+        {
+            if (handAnimation != null)
+                interactionSystem.StopCoroutine(handAnimation);
+
+            handAnimation = interactionSystem.StartCoroutine(AnimateHand());
+        }
+
+        private IEnumerator AnimateHand()
+        {
+            float time = 0;
+            imageTransform.anchoredPosition = start;
+
+            while (time < pullDuration)
+            {
+                time += Time.deltaTime;
+
+                imageTransform.anchoredPosition = Vector2.Lerp(start, end, pullCurve.Evaluate(time / pullDuration));
+
+                yield return null;
+            }
+
+            imageTransform.anchoredPosition = end;
         }
     }
 }

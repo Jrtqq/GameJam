@@ -1,4 +1,5 @@
 using BlueBeard.DialogSystem;
+using BlueBeard.Effects;
 using BlueBeard.Items;
 using BlueBeard.Management.Contexts;
 using BlueBeard.Management.GameStates;
@@ -13,6 +14,7 @@ namespace BlueBeard.Management
     {
         [SerializeField] private InputController input;
         [SerializeField] private DoorsContext doors;
+        [SerializeField] private EffectsManager effects;
         [SerializeField] private GameFlowController manager;
         [SerializeField] private PlayerContext player;
         [SerializeField] private StorageRooms storageRooms;
@@ -26,6 +28,7 @@ namespace BlueBeard.Management
         {
             input.Init();
             doors.Init();
+            effects.Init();
             manager.Init();
             player.Init();
             storageRooms.Init();

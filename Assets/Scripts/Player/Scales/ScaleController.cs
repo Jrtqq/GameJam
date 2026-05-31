@@ -48,7 +48,11 @@ namespace BlueBeard.Player.Scales
         {
             if (state is IdleState)
             {
-                Fear.Value = 0.2f;
+                Fear.Value = 0.1f;
+            }
+            else if (state is ExplorationState)
+            {
+                Fear.Value = 0.3f;
             }
             else if (state is FinalRoomState)
             {

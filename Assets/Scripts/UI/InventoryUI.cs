@@ -1,3 +1,4 @@
+using BlueBeard.Items.System;
 using BlueBeard.Player.ItemInteraction;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,11 +7,26 @@ namespace BlueBeard.UI
 {
     public class InventoryUI : MonoBehaviour
     {
+        [SerializeField] private Image hand;
+        [SerializeField] private Sprite defaultHandSprite;
         [SerializeField] private Sprite defaultCellSprite;
         [SerializeField] private GameObject cellPrefab;
         [SerializeField] private InteractionSystem interactionSystem;
 
         private Image[] cells;
+        private int currentSelected = -1;
+
+        private void OnEnable()
+        {
+            interactionSystem.Inventory.CellChanged += UpdateCell;
+            interactionSystem.Inventory.SelectedChanged += UpdateSelected;
+        }
+
+        private void OnDisable()
+        {
+            interactionSystem.Inventory.CellChanged -= UpdateCell;
+            interactionSystem.Inventory.SelectedChanged -= UpdateSelected;
+        }
 
         private void Start()
         {
@@ -22,22 +38,32 @@ namespace BlueBeard.UI
             }
         }
 
-        private void LateUpdate()
+        private void UpdateCell(int index, Sprite sprite)
         {
-            for (int i = 0; i < cells.Length; i++)
-            {
-                if (interactionSystem.Inventory.Selected == i)
-                    cells[i].color = Color.red;
-                else
-                    cells[i].color = Color.white;
+            cells[index].sprite = sprite != null ? sprite : defaultCellSprite;
 
-                if (interactionSystem.Inventory.Items[i] == null)
-                    cells[i].sprite = defaultCellSprite;
-                else
-                {
-                    cells[i].sprite = interactionSystem.Inventory.Items[i].GetInfo().Sprite;
-                }
+            if (currentSelected == index)
+            {
+                hand.sprite = sprite != null ? sprite : defaultHandSprite;
             }
+        }
+
+        private void UpdateSelected(int index)
+        {
+            if (currentSelected >= 0 && currentSelected < cells.Length)
+                cells[currentSelected].color = Color.white;
+
+            if (index >= 0 && index < cells.Length)
+            {
+                cells[index].color = Color.blue;
+                hand.sprite = cells[index].sprite == defaultCellSprite ? defaultHandSprite : cells[index].sprite;
+            }
+            else
+            {
+                hand.sprite = defaultHandSprite;
+            }
+
+            currentSelected = index;
         }
     }
 }

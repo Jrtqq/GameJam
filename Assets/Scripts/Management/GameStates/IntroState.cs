@@ -1,5 +1,6 @@
 using BlueBeard.Congiguration;
 using BlueBeard.DialogSystem;
+using BlueBeard.Effects;
 using BlueBeard.Items;
 using BlueBeard.Items.System;
 using BlueBeard.Management.Contexts;
@@ -43,7 +44,7 @@ namespace BlueBeard.Management.GameStates
             {
                 gameStartTime = float.MaxValue;
 
-                //light switching
+                EffectsManager.Instance.IntroHint();
 
                 foreach (Door door in DoorsContext.Instance.GetStorageDoors())
                 {

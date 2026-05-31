@@ -44,7 +44,7 @@ namespace BlueBeard.Items
                 camera.rotation);
             gameObject.SetActive(true);
 
-            rigidbody.AddForce(transform.forward * throwForce);
+            rigidbody.linearVelocity = (transform.forward * throwForce) / rigidbody.mass;
         }
 
         public void Use()

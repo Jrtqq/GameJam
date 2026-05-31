@@ -103,14 +103,14 @@ Material:
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
-    - _Distortion: 1
+    - _Distortion: 0.5
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Intensity: 0.08452177
+    - _Intensity: 0
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -137,8 +137,8 @@ Material:
     - _SpeedZ: 0.85
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
-    - _StretchX: -6.46e-43
-    - _StretchY: -4.3e-44
+    - _StretchX: -0.16319667
+    - _StretchY: -0
     - _Surface: 0
     - _WaveStrength: 0.02
     - _WorkflowMode: 1

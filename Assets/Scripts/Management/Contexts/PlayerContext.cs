@@ -16,6 +16,7 @@ namespace BlueBeard.Management.Contexts
         [field: SerializeField] public PlayerMover Mover { get; private set; }
         [field:SerializeField] public ScaleController ScaleController { get; private set; }
         [field: SerializeField] public InteractionSystem InteractionSystem { get; private set; }
+        [field: SerializeField] public Light Light { get; private set; }
 
         public Vector3 Position => player.position;
         public Quaternion Rotation => player.rotation;
