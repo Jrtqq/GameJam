@@ -1,22 +1,36 @@
-using BlueBeard.Items.System;
-using BlueBeard.Player.ItemInteraction;
-using BlueBeard.Player.Scales;
+﻿using BlueBeard.Items.System;
+using BlueBeard.Management.Contexts;
 using System;
+using System.Collections;
 using UnityEngine;
 
 namespace BlueBeard.Items
 {
     public class Door : MonoBehaviour, IActivatable
     {
+        private const float OpenDuration = 1;
+
+        [SerializeField] private Transform left;
+        [SerializeField] private Transform right;
         [field:SerializeField] public Transform DoorConnection { get; private set; }
 
-        [SerializeField] private new MeshRenderer renderer; //temporary, for testing
-        [SerializeField] private new Collider collider;
         [SerializeField] private Collider interactionTrigger;
 
         public bool Opened { get; private set; } = false;
 
         public event Action<object> Triggered;
+
+        private Coroutine leftCoroutine;
+        private Coroutine rightCoroutine;
+
+        private Quaternion leftStart;
+        private Quaternion rightStart;
+
+        private void Awake()
+        {
+            leftStart = left.rotation;
+            rightStart = right.rotation;
+        }
 
         public void Interact()
         {
@@ -28,14 +42,12 @@ namespace BlueBeard.Items
             Triggered?.Invoke(this);
         }
 
-        public void OpenManully()
-        {
-            Open();
-        }
-
         public void CloseManully()
         {
-            Close();
+            left.rotation = leftStart;
+            right.rotation = rightStart;
+
+            Opened = false;
         }
 
         public void SetInteractionEnabled(bool value)
@@ -45,18 +57,53 @@ namespace BlueBeard.Items
 
         private void Open()
         {
-            renderer.enabled = false;
-            collider.enabled = false;
+            if (leftCoroutine != null)
+                StopCoroutine(leftCoroutine);
+            if (rightCoroutine != null)
+                StopCoroutine(rightCoroutine);
+
+            float angle;
+
+            if (Vector3.Dot(DoorConnection.forward, (PlayerContext.Instance.Position - DoorConnection.position).normalized) >= 0)
+                angle = 140;
+            else
+                angle = -140;
+
+            Quaternion leftTarget = left.rotation * Quaternion.Euler(0, angle, 0);
+            Quaternion rightTarget = right.rotation * Quaternion.Euler(0, -angle, 0);
+
+            leftCoroutine = StartCoroutine(AnimateOpen(left, leftTarget));
+            rightCoroutine = StartCoroutine(AnimateOpen(right, rightTarget));
 
             Opened = true;
         }
 
         private void Close()
         {
-            renderer.enabled = true;
-            collider.enabled = true;
+            if (leftCoroutine != null)
+                StopCoroutine(leftCoroutine);
+            if (rightCoroutine != null)
+                StopCoroutine(rightCoroutine);
+
+            leftCoroutine = StartCoroutine(AnimateOpen(left, leftStart));
+            rightCoroutine = StartCoroutine(AnimateOpen(right, rightStart));
 
             Opened = false;
+        }
+
+        private IEnumerator AnimateOpen(Transform target, Quaternion targetRotation)
+        {
+            float t = 0;
+            Quaternion startRotation = target.rotation;
+
+            while (t < OpenDuration)
+            {
+                target.rotation = Quaternion.Lerp(target.rotation, targetRotation, 0.05f);
+                t += Time.deltaTime;
+                yield return null;
+            }
+
+            target.rotation = targetRotation;
         }
     }
 }

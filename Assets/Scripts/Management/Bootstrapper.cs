@@ -38,5 +38,20 @@ namespace BlueBeard.Management
             keys.Init();
             ded.Init();
         }
+
+        //private void OnDestroy()
+        //{
+        //    DoorsContext.Instance = null;
+        //    EffectsManager.Instance = null;
+        //    GameFlowController.Instance = null;
+        //    PlayerContext.Instance = null;
+        //    StorageRooms.Instance = null;
+        //    TextVisuilizer.Instance = null;
+        //    CrowdVoice.Instance = null;
+        //    ExploreTimer.Instance = null;
+        //    Keys.Instance = null;
+        //    Ded.Instance = null;
+        //    InputController.Instance = null;
+        //}
     }
 }

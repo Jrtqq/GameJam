@@ -120,7 +120,7 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _GrainFPS: 18
-    - _GrainIntensity: 0.049999982
+    - _GrainIntensity: 0
     - _GrainResponse: 0.61
     - _GrainSize: 1.61
     - _GrainVignette: 2
