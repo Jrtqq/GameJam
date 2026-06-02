@@ -3,18 +3,19 @@ using UnityEngine;
 
 namespace BlueBeard.Management.GameStates
 {
-    public class FinalRoomState : IGameState
+    public class FinalState : IGameState
     {
         private GameStatesConfig config;
 
-        public FinalRoomState(GameStatesConfig config)
+        public FinalState(GameStatesConfig config)
         {
             this.config = config;
         }
 
         public void OnEnter()
         {
-            
+            GameFlowController.Instance.StartNewLoop();
+            FinalContext.Instance.SetupFinal();
         }
 
         public void OnExit()

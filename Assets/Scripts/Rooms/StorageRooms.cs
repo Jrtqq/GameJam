@@ -27,7 +27,7 @@ namespace BlueBeard.Rooms
                 Current.gameObject.SetActive(true);
 
                 Current.transform.rotation = doorConnection.rotation;
-                Current.transform.position = doorConnection.position + (Current.transform.position - Current.RoomConnectionPosition);
+                Current.transform.position = doorConnection.position;
 
                 Activated?.Invoke(true);
             }

@@ -25,12 +25,12 @@ Transform:
   m_GameObject: {fileID: 1206905846889819543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -0.073, y: 0, z: -0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 890933109469999938}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!1 &6281722835550460276
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,7 +136,6 @@ MonoBehaviour:
   right: {fileID: 8311828964637500996}
   <DoorConnection>k__BackingField: {fileID: 4982998421664669421}
   interactionTrigger: {fileID: 4852209874393931398}
-  targetAngle: 0
 --- !u!1001 &5862391078980517342
 PrefabInstance:
   m_ObjectHideFlags: 0

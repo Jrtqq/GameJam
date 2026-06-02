@@ -26,16 +26,20 @@ namespace BlueBeard.Management
 
         private void Start()
         {
-            states = new IGameState[5]
+            states = new IGameState[6]
             {
                 new IntroState(config),
                 new IdleState(),
                 new ExplorationState(config),
                 new HidingState(config),
-                new LoseState(config)
+                new LoseState(config),
+                new FinalState(config)
             };
 
             SwitchState<IntroState>();
+
+            Cursor.visible = false;
+            Cursor.lockState = CursorLockMode.Locked;
         }
 
         public void Update()

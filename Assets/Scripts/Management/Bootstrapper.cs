@@ -17,6 +17,7 @@ namespace BlueBeard.Management
         [SerializeField] private EffectsManager effects;
         [SerializeField] private GameFlowController manager;
         [SerializeField] private PlayerContext player;
+        [SerializeField] private FinalContext finalContext;
         [SerializeField] private StorageRooms storageRooms;
         [SerializeField] private TextVisuilizer textDrawer;
         [SerializeField] private CrowdVoice crowd;
@@ -31,6 +32,7 @@ namespace BlueBeard.Management
             effects.Init();
             manager.Init();
             player.Init();
+            finalContext.Init();
             storageRooms.Init();
             textDrawer.Init();
             crowd.Init();

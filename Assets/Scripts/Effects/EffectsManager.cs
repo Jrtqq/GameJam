@@ -63,7 +63,7 @@ namespace BlueBeard.Effects
                 case HidingState:
                     OnHidingGameState();
                     break;
-                case FinalRoomState:
+                case FinalState:
                     OnFinalGameState();
                     break;
             }

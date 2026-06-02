@@ -15,7 +15,7 @@ namespace BlueBeard.DialogSystem
 
         public void Send(string text, Transform transform)
         {
-            //Debug.Log($"<color=red>{Transform.name} SENT: {text}</color>");
+            //Debug.Log($"<color=red>{Transform.name} SENT: {textComponent}</color>");
 
             if (text == null || text.Length <= 0)
                 return;

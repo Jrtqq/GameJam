@@ -16,7 +16,9 @@ namespace BlueBeard.Items
 
         [SerializeField] private Collider interactionTrigger;
 
-        public bool Opened { get; private set; } = false;
+        [SerializeField] private float openAngle = 92;
+
+        public bool Open { get; private set; } = false;
 
         public event Action<object> Triggered;
 
@@ -34,8 +36,8 @@ namespace BlueBeard.Items
 
         public void Interact()
         {
-            if (Opened == false)
-                Open();
+            if (Open == false)
+                OpenDoor();
             else
                 Close();
 
@@ -47,7 +49,7 @@ namespace BlueBeard.Items
             left.rotation = leftStart;
             right.rotation = rightStart;
 
-            Opened = false;
+            Open = false;
         }
 
         public void SetInteractionEnabled(bool value)
@@ -55,7 +57,7 @@ namespace BlueBeard.Items
             interactionTrigger.enabled = value;
         }
 
-        private void Open()
+        private void OpenDoor()
         {
             if (leftCoroutine != null)
                 StopCoroutine(leftCoroutine);
@@ -65,9 +67,9 @@ namespace BlueBeard.Items
             float angle;
 
             if (Vector3.Dot(DoorConnection.forward, (PlayerContext.Instance.Position - DoorConnection.position).normalized) >= 0)
-                angle = 140;
+                angle = -openAngle;
             else
-                angle = -140;
+                angle = openAngle;
 
             Quaternion leftTarget = left.rotation * Quaternion.Euler(0, angle, 0);
             Quaternion rightTarget = right.rotation * Quaternion.Euler(0, -angle, 0);
@@ -75,7 +77,7 @@ namespace BlueBeard.Items
             leftCoroutine = StartCoroutine(AnimateOpen(left, leftTarget));
             rightCoroutine = StartCoroutine(AnimateOpen(right, rightTarget));
 
-            Opened = true;
+            Open = true;
         }
 
         private void Close()
@@ -88,7 +90,7 @@ namespace BlueBeard.Items
             leftCoroutine = StartCoroutine(AnimateOpen(left, leftStart));
             rightCoroutine = StartCoroutine(AnimateOpen(right, rightStart));
 
-            Opened = false;
+            Open = false;
         }
 
         private IEnumerator AnimateOpen(Transform target, Quaternion targetRotation)

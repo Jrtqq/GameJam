@@ -7,7 +7,6 @@ namespace BlueBeard.Rooms
     public class Room : MonoBehaviour
     {
         [SerializeField] private Transform talkingItemsParent;
-        [SerializeField] private PlayerContext playerContext;
         [SerializeField] private Transform roomConnection;
         [field: SerializeField] public RoomType Type { get; private set; }
 
@@ -18,15 +17,15 @@ namespace BlueBeard.Rooms
         {
             if (other.CompareTag("Player"))
             {
-                playerContext.CurrentRoom = Type;
+                PlayerContext.Instance.CurrentRoom = Type;
             }
         }
 
         private void OnTriggerExit(Collider other)
         {
-            if (other.CompareTag("Player") && playerContext.CurrentRoom == Type)
+            if (other.CompareTag("Player") && PlayerContext.Instance.CurrentRoom == Type)
             {
-                playerContext.CurrentRoom = RoomType.None;
+                PlayerContext.Instance.CurrentRoom = RoomType.None;
             }
         }
     }

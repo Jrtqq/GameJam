@@ -8,7 +8,6 @@ namespace BlueBeard.UI
     public class InventoryUI : MonoBehaviour
     {
         [SerializeField] private Image hand;
-        [SerializeField] private Sprite defaultHandSprite;
         [SerializeField] private Sprite defaultCellSprite;
         [SerializeField] private GameObject cellPrefab;
         [SerializeField] private InteractionSystem interactionSystem;
@@ -44,7 +43,7 @@ namespace BlueBeard.UI
 
             if (currentSelected == index)
             {
-                hand.sprite = sprite != null ? sprite : defaultHandSprite;
+                hand.sprite = sprite != null ? sprite : null;
             }
         }
 
@@ -56,11 +55,15 @@ namespace BlueBeard.UI
             if (index >= 0 && index < cells.Length)
             {
                 cells[index].color = Color.blue;
-                hand.sprite = cells[index].sprite == defaultCellSprite ? defaultHandSprite : cells[index].sprite;
+
+                if (cells[index].sprite == defaultCellSprite)
+                    hand.sprite = null;
+                else
+                    hand.sprite = cells[index].sprite;
             }
             else
             {
-                hand.sprite = defaultHandSprite;
+                hand.sprite = null;
             }
 
             currentSelected = index;

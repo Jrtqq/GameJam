@@ -1,5 +1,6 @@
 using BlueBeard.Congiguration;
 using BlueBeard.Management.Contexts;
+using BlueBeard.Rooms;
 using UnityEngine;
 
 namespace BlueBeard.Management.GameStates
@@ -26,6 +27,9 @@ namespace BlueBeard.Management.GameStates
 
         public void OnExit()
         {
+            DoorsContext.Instance.RemoveRandomDoor();
+            StorageRooms.Instance.DeactivateCurrent();
+
             Ded.Instance.Transform.gameObject.SetActive(false);
         }
 
@@ -35,7 +39,14 @@ namespace BlueBeard.Management.GameStates
 
             if (timeEvaluated >= config.HideDuration)
             {
-                GameFlowController.Instance.SwitchState<IdleState>();
+                if (PlayerContext.Instance.CurrentRoom != RoomType.Safe || DoorsContext.Instance.SafeDoor.Open)
+                {
+                    GameFlowController.Instance.SwitchState<LoseState>();
+                }
+                else if (GameFlowController.Instance.LoopCount == GameFlowController.MaxLoopCount - 1)
+                    GameFlowController.Instance.SwitchState<FinalState>();
+                else
+                    GameFlowController.Instance.SwitchState<IdleState>();
             }
             else
             {
@@ -49,7 +60,7 @@ namespace BlueBeard.Management.GameStates
             dedPosition += config.DedSpeed * Time.deltaTime * delta.normalized;
             Ded.Instance.Transform.position = dedPosition;
 
-            if (PlayerContext.Instance.CurrentRoom == Rooms.RoomType.Safe && DoorsContext.Instance.SafeDoor.Opened == false)
+            if (PlayerContext.Instance.CurrentRoom == RoomType.Safe && DoorsContext.Instance.SafeDoor.Open == false)
                 return;
             else if ((PlayerContext.Instance.Position - dedPosition).sqrMagnitude <= config.DedDeathDistance * config.DedDeathDistance)
                 GameFlowController.Instance.SwitchState<LoseState>();

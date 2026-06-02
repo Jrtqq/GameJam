@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6edbb6df093b3e5409320f9e9455f2bd, type: 3}
   m_Name: GameStatesConfig
   m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Congiguration.GameStatesConfig
-  IntroIdlingTime: 10
-  ExplorationTime: 10
+  IntroIdlingTime: 1
+  ExplorationTime: 1
   DedStartingPosition: {x: 0, y: 1, z: 0}
   DedTargetPosition: {x: 0, y: 1, z: -7.5}
   DedSpeed: 1
   DedDeathDistance: 0
-  HideDuration: 10
+  HideDuration: 3
   DeadHeadY: 0.25

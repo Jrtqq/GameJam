@@ -65,7 +65,7 @@ namespace BlueBeard.UI
 
         public void StartTexting(string target)
         {
-            //Debug.Log($"<color=green>{Transform} got text: {target}</color>");
+            //Debug.Log($"<color=green>{Transform} got textComponent: {target}</color>");
 
             text.text = "";
             currentTarget = target;

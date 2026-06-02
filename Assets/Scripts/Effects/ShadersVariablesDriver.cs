@@ -1,5 +1,7 @@
+using BlueBeard.Management.Contexts;
 using BlueBeard.Player.Scales.Effects;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace BlueBeard.Effects
 {
@@ -9,6 +11,10 @@ namespace BlueBeard.Effects
         [SerializeField] private FearValueProxy proxy;
         [SerializeField] private Material distortion;
         [SerializeField] private Material grainVignette;
+        [SerializeField] private Material liquidCompassion;
+        [SerializeField] private Material liquidDetermination;
+        [SerializeField] private Image compassion;
+        [SerializeField] private Image determination;
 
         [SerializeField] private float amplitude = -0.24f;
         [SerializeField] private float smoothTime = 0.12f;
@@ -21,7 +27,9 @@ namespace BlueBeard.Effects
         private static readonly int StretchXID = Shader.PropertyToID("_StretchX");
         private static readonly int StretchYID = Shader.PropertyToID("_StretchY");
         private static readonly int IntensityID = Shader.PropertyToID("_Intensity");
-        private static readonly int GrainIntensity = Shader.PropertyToID("_GrainIntensity");
+        private static readonly int GrainIntensityID = Shader.PropertyToID("_GrainIntensity");
+        private static readonly int FillID = Shader.PropertyToID("_FillAmount");
+        private static readonly int TimeID = Shader.PropertyToID("_UnscaledTime");
 
         private float grain;
 
@@ -33,6 +41,9 @@ namespace BlueBeard.Effects
 
             Shader.SetGlobalFloat(StretchXID, 0f);
             Shader.SetGlobalFloat(StretchYID, 0f);
+
+            liquidCompassion = compassion.material;
+            liquidDetermination = determination.material;
         }
 
         private void LateUpdate()
@@ -62,11 +73,16 @@ namespace BlueBeard.Effects
             else
                 grain = Mathf.Lerp(grain, FearValueProxy.IntensityValue, smoothTime);
 
-            grainVignette.SetFloat(GrainIntensity, grain);
+            grainVignette.SetFloat(GrainIntensityID, grain);
 
 
             distortion.SetFloat(IntensityID, FearValueProxy.IntensityValue);
             grainVignette.SetFloat(IntensityID, FearValueProxy.IntensityValue);
+
+            liquidCompassion.SetFloat(FillID, PlayerContext.Instance.ScaleController.Compassion.Value);
+            liquidDetermination.SetFloat(FillID, PlayerContext.Instance.ScaleController.Determination.Value);
+            liquidCompassion.SetFloat(TimeID, Time.unscaledTime);
+            liquidDetermination.SetFloat(TimeID, Time.unscaledTime);
         }
     }
 }

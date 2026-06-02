@@ -33,7 +33,7 @@ namespace BlueBeard.Player.Scales.Effects
         {
             if (Hiding)
             {
-                if (PlayerContext.Instance.CurrentRoom == RoomType.Safe && DoorsContext.Instance.SafeDoor.Opened == false)
+                if (PlayerContext.Instance.CurrentRoom == RoomType.Safe && DoorsContext.Instance.SafeDoor.Open == false)
                 {
                     IntensityValue = Mathf.Lerp(
                         IntensityValue,
