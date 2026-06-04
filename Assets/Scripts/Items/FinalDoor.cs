@@ -4,6 +4,7 @@ using BlueBeard.Management.GameStates;
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BlueBeard.Items
 {
@@ -14,6 +15,8 @@ namespace BlueBeard.Items
         public void Interact()
         {
             Triggered?.Invoke(this);
+
+            SceneManager.LoadScene(5);
         }
     }
 }

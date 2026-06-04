@@ -11,7 +11,7 @@ public class FinalDiary : MonoBehaviour, IActivatable
 
     public event Action<object> Triggered;
 
-    private bool opened = false;
+    //private bool opened = false;
 
     private void OnEnable()
     {
@@ -25,7 +25,7 @@ public class FinalDiary : MonoBehaviour, IActivatable
 
     public void Interact()
     {
-        opened = true;
+        //opened = true;
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
@@ -39,11 +39,13 @@ public class FinalDiary : MonoBehaviour, IActivatable
 
         //PlayerContext.Instance.Mover.enabled = false;
         //PlayerContext.Instance.InteractionSystem.enabled = false;
+
+        Triggered?.Invoke(this);
     }
 
     private void CloseSelf(InputAction.CallbackContext context)
     {
-        opened = false;
+        //opened = false;
 
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;

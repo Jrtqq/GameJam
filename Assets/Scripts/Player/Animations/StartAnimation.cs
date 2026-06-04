@@ -8,7 +8,6 @@ public class StartAnimation : MonoBehaviour
     [SerializeField] private InteractionSystem interactions;
     [SerializeField] private Image imageComponent;
     [SerializeField] private RectTransform imageTransform;
-    [SerializeField] private Sprite hand;
     [SerializeField] private Sprite keys;
 
     [SerializeField] private float keysGrabTime;
@@ -20,7 +19,7 @@ public class StartAnimation : MonoBehaviour
     private void Start()
     {
         interactions.enabled = false;
-        imageComponent.sprite = hand;
+        imageComponent.sprite = null;
         imageTransform.anchoredPosition = endPosition;
 
         StartCoroutine(Animate());
@@ -31,6 +30,7 @@ public class StartAnimation : MonoBehaviour
         yield return new WaitForSeconds(keysGrabTime);
 
         imageComponent.sprite = keys;
+        imageComponent.color = new(imageComponent.color.r, imageComponent.color.g, imageComponent.color.b, 1);
         imageTransform.anchoredPosition = startPosition;
 
         float time = 0;
@@ -44,18 +44,17 @@ public class StartAnimation : MonoBehaviour
         }
 
         time = 0;
-        imageTransform.anchoredPosition = startPosition;
-        imageComponent.sprite = hand;
 
         while (time < pullDuration)
         {
             time += Time.deltaTime;
-            imageTransform.anchoredPosition = Vector2.Lerp(startPosition, endPosition, curve.Evaluate(time / pullDuration));
+            imageTransform.anchoredPosition = Vector2.Lerp(endPosition, startPosition, curve.Evaluate(time / pullDuration));
 
             yield return null;
         }
 
-        imageTransform.anchoredPosition = endPosition;
+        imageTransform.anchoredPosition = startPosition;
+        imageComponent.color = new(imageComponent.color.r, imageComponent.color.g, imageComponent.color.b, 0);
         Destroy(this);
         interactions.enabled = true;
     }

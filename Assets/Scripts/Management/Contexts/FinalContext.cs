@@ -14,8 +14,8 @@ public class FinalContext : MonoBehaviour
     [SerializeField] private FinalDiary diary;
     [SerializeField] private Transform chestLocation;
     [SerializeField] private Transform chest;
-    [SerializeField] private ChestNpc chestNpc;
-    [SerializeField] private FinalChestState finalChestNpc;
+    [SerializeField] private GameObject chestNpc;
+    [SerializeField] private GameObject finalChestNpc;
 
     public void Init()
     {
@@ -50,8 +50,9 @@ public class FinalContext : MonoBehaviour
     private void OnSafeDoorOpened(object _)
     {
         chest.position = chestLocation.position;
-        chestNpc.enabled = false;
-        finalChestNpc.enabled = true;
+        chest.rotation = chestLocation.rotation;
+        chestNpc.SetActive(false);
+        finalChestNpc.SetActive(true);
 
         safeDoor.Triggered -= OnSafeDoorOpened;
     }

@@ -11,5 +11,17 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/LoseScreen.unity
+    guid: de116408b8c1bc14985778938c7c7582
+  - enabled: 1
+    path: Assets/Scenes/FinalFailScreen.unity
+    guid: 985baadad4cf6b547bb50892020b3d5f
+  - enabled: 1
+    path: Assets/Scenes/CompassionEndScreen.unity
+    guid: 30d89039f9870da45b7ef5e7f36898c5
+  - enabled: 1
+    path: Assets/Scenes/DeterminationEndScreen.unity
+    guid: 4a5ef08775aedc549b3cf837fdf500e5
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

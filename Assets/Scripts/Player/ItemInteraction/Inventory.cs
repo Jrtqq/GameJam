@@ -14,7 +14,6 @@ namespace BlueBeard.Player.ItemInteraction
         [Header("Visualization")]
         [SerializeField] private RectTransform imageTransform;
         [SerializeField] private AnimationCurve pullCurve;
-        [SerializeField] private Sprite emptyHandSprite;
         [SerializeField] private float pullDuration;
         [SerializeField] private Vector2 start;
         [SerializeField] private Vector2 end;
@@ -83,10 +82,11 @@ namespace BlueBeard.Player.ItemInteraction
 
         private void OnInteractButton(InputAction.CallbackContext context)
         {
-            if (interactionSystem.Pointed != null 
+            if (interactionSystem.Pointed != null
                 && interactionSystem.Pointed is IStorable
                 && fullness < items.Length)
             {
+                Debug.Log("taking");
                 int freeIndex = Array.IndexOf(items, null);
                 IStorable item = interactionSystem.Pointed as IStorable;
 

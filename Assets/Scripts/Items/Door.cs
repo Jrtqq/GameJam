@@ -10,6 +10,7 @@ namespace BlueBeard.Items
     {
         private const float OpenDuration = 1;
 
+        [SerializeField] private AudioSource openSound;
         [SerializeField] private Transform left;
         [SerializeField] private Transform right;
         [field:SerializeField] public Transform DoorConnection { get; private set; }
@@ -41,6 +42,7 @@ namespace BlueBeard.Items
             else
                 Close();
 
+            openSound.Play();
             Triggered?.Invoke(this);
         }
 

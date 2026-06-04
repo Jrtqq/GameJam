@@ -25,6 +25,7 @@ namespace BlueBeard.Player.ItemInteraction
         [SerializeField] private PlayerContext playerContext;
 
         public IInteractable Pointed { get; private set; }
+        public IStorable Storagable { get; private set; }
         public Transform PointedTransform { get; private set; }
         public PlayerContext PlayerContext => playerContext;
 
@@ -66,6 +67,10 @@ namespace BlueBeard.Player.ItemInteraction
                 {
                     Pointed = item;
                     PointedTransform = hit.transform;
+                }
+                if (hit.transform.TryGetComponent(out IStorable storagable))
+                {
+                    Storagable = storagable;
                 }
             }
             else

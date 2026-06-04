@@ -1,6 +1,5 @@
 using BlueBeard.Items.System;
 using BlueBeard.Player.Input;
-using JetBrains.Rider.Unity.Editor;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;

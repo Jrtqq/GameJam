@@ -44,9 +44,13 @@ namespace BlueBeard.Management.GameStates
                     GameFlowController.Instance.SwitchState<LoseState>();
                 }
                 else if (GameFlowController.Instance.LoopCount == GameFlowController.MaxLoopCount - 1)
+                {
                     GameFlowController.Instance.SwitchState<FinalState>();
+                }
                 else
+                {
                     GameFlowController.Instance.SwitchState<IdleState>();
+                }
             }
             else
             {

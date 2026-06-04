@@ -9,9 +9,9 @@ namespace BlueBeard.DialogSystem
     public class TalkingItem : MonoBehaviour
     {
         private const float Cooldown = 3;
-        private const float IdleTalkChance = 0.0005f;
+        private const float IdleTalkChance = 0.0001f;
         private const float IdlePhrasesStart = 0.03f;
-        private const float IdlePhrasesEnd = 0.7f;
+        private const float IdlePhrasesEnd = 0.8f;
 
         
         [Tooltip("On actions that return bool value, defining what type of action was performed (like picked up or dropped) method will split this array in half. First half will be used with true value, second - with false.")]

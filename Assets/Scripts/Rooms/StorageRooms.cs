@@ -11,7 +11,7 @@ namespace BlueBeard.Rooms
 
         [SerializeField] private Transform roomsParent;
 
-        public Room Current => rooms[currentIndex];
+        public Room Current => currentIndex >= 0 && currentIndex < rooms.Count ? rooms[currentIndex] : null;
 
         public event Action<bool> Activated;
 

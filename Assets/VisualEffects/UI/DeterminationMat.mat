@@ -136,7 +136,7 @@ Material:
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
     - _Surface: 0
-    - _UnscaledTime: 8.865808
+    - _UnscaledTime: 69.964485
     - _WaveAmplitude: 0.03
     - _WaveFrequency: 24
     - _WavePhase: 0

@@ -1,0 +1,286 @@
+fileFormatVersion: 2
+guid: 1739fdf3d85e7444da4d00d90bc0a6a1
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: empathy_scale_52
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 281
+        width: 623
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cd46be780a98543880b9dfd5e972d3
+      internalID: 1620733904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empathy_scale_0
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 281
+        width: 623
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da67ba3d00b1c624cb2e4344ecad6516
+      internalID: -974599493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empathy_scale_1
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 281
+        width: 623
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f06c9881cb62f849bf00f4f30af5bba
+      internalID: 699969738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empathy_scale_2
+      rect:
+        serializedVersion: 2
+        x: 2491
+        y: 281
+        width: 623
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cef24a4d5841674594cc86e3848b977
+      internalID: 637938559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: empathy_scale_3
+      rect:
+        serializedVersion: 2
+        x: 3296
+        y: 281
+        width: 623
+        height: 542
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1bb1a2637fb987499ccdda419a03c31
+      internalID: 322911449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 32238b39d84d23946be89fa7ea3664b5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      empathy_scale_0: -974599493
+      empathy_scale_1: 699969738
+      empathy_scale_10: 60580599
+      empathy_scale_11: 900987988
+      empathy_scale_12: -1588996385
+      empathy_scale_13: 1421007943
+      empathy_scale_14: -530134706
+      empathy_scale_15: -968860102
+      empathy_scale_16: -1024713634
+      empathy_scale_17: -169047491
+      empathy_scale_18: 895072759
+      empathy_scale_19: 305353724
+      empathy_scale_2: 637938559
+      empathy_scale_20: 54349855
+      empathy_scale_21: -1902657182
+      empathy_scale_22: -1852130453
+      empathy_scale_23: 1276428986
+      empathy_scale_24: -1207642056
+      empathy_scale_25: 1493796620
+      empathy_scale_26: 1307995808
+      empathy_scale_27: -78163068
+      empathy_scale_28: 1203426070
+      empathy_scale_29: 755066137
+      empathy_scale_3: 322911449
+      empathy_scale_30: -639311145
+      empathy_scale_31: 48509341
+      empathy_scale_32: -1829333585
+      empathy_scale_33: 1623371414
+      empathy_scale_34: -779678098
+      empathy_scale_35: 2098660678
+      empathy_scale_36: 1823246393
+      empathy_scale_37: 964951572
+      empathy_scale_38: 339249160
+      empathy_scale_39: 674827092
+      empathy_scale_4: -1266277539
+      empathy_scale_40: 910267709
+      empathy_scale_41: -937305027
+      empathy_scale_42: 851380073
+      empathy_scale_43: -826094920
+      empathy_scale_44: 993708207
+      empathy_scale_45: 1333225514
+      empathy_scale_46: -1319220244
+      empathy_scale_47: 1147371723
+      empathy_scale_48: -1689196164
+      empathy_scale_49: 186496763
+      empathy_scale_5: 1257195208
+      empathy_scale_50: -1421744831
+      empathy_scale_51: 1883446835
+      empathy_scale_52: 1620733904
+      empathy_scale_53: -645190264
+      empathy_scale_54: -1644350372
+      empathy_scale_55: -20920209
+      empathy_scale_56: -2085940654
+      empathy_scale_6: 1211823169
+      empathy_scale_7: -700421816
+      empathy_scale_8: -271767993
+      empathy_scale_9: -2141704143
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

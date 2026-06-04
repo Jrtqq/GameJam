@@ -97,7 +97,8 @@ namespace BlueBeard.Effects
 
         private void OnFinalGameState()
         {
-
+            mainRoomLamp.Activate(true);
+            safeRoomLamp.Activate();
         }
 
         private IEnumerator ChangeFog(float target)

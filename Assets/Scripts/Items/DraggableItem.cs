@@ -1,7 +1,5 @@
 using BlueBeard.Items.System;
-using BlueBeard.Player.ItemInteraction;
 using System;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 namespace BlueBeard.Items

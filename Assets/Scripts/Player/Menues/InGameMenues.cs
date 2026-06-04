@@ -2,6 +2,7 @@ using BlueBeard.Management;
 using BlueBeard.Management.Contexts;
 using BlueBeard.Management.GameStates;
 using BlueBeard.Player.Input;
+using BlueBeard.Rooms;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,6 +12,7 @@ namespace BlueBeard.Player.InGameMenues
     public class InGameMenues : MonoBehaviour
     {
         [SerializeField] private PlayerContext playerContex;
+        //[SerializeField] private GameObject inventoryUI;
 
         public event Action<bool> Paused;
 
@@ -31,15 +33,24 @@ namespace BlueBeard.Player.InGameMenues
             if (Time.timeScale <= 0)
                 Time.timeScale = 1;
             else
-                Time.timeScale = 1;
+                Time.timeScale = 0;
 
-            bool unpaused = false;
+            bool unpaused = Time.timeScale > 0;
 
             playerContex.Mover.enabled = unpaused;
             playerContex.InteractionSystem.enabled = unpaused;
             playerContex.ScaleController.enabled = unpaused;
+            //inventoryUI.SetActive(unpaused);
 
-            Cursor.visible = unpaused;
+            if (StorageRooms.Instance.Current != null)
+            {
+                if (unpaused)
+                    StorageRooms.Instance.Current.Music.Play();
+                else
+                    StorageRooms.Instance.Current.Music.Pause();
+            }
+
+            Cursor.visible = unpaused == false;
             Cursor.lockState = unpaused ? CursorLockMode.None : CursorLockMode.Locked;
 
             Paused?.Invoke(unpaused == false);

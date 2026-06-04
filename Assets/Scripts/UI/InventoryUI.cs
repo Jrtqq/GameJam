@@ -54,7 +54,7 @@ namespace BlueBeard.UI
 
             if (index >= 0 && index < cells.Length)
             {
-                cells[index].color = Color.blue;
+                cells[index].color = new(0.1647058f, 0.5568628f, 0.7607843f, 1);
 
                 if (cells[index].sprite == defaultCellSprite)
                     hand.sprite = null;

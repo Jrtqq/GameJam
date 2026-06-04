@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 
 public class WifeVerse : MonoBehaviour
 {
-    private readonly Vector2 disconnectOffset = new(-70, 35);
+    private readonly Vector2 disconnectOffset = new(-125, 85);
 
     [SerializeField] private GuiltVerse correct;
     [SerializeField] private new RectTransform transform;
@@ -23,7 +23,6 @@ public class WifeVerse : MonoBehaviour
         {
             connectedTransform.anchoredPosition = transform.anchoredPosition + disconnectOffset;
             connected.Disconnect();
-            Debug.Log($"{connected.name} disconnecting, {verse.name} connecting");
         }
 
         connected = verse;
