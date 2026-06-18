@@ -50,7 +50,6 @@ namespace BlueBeard.Effects
         {
             Camera.main.fieldOfView = defaultFov - 10 * FearValueProxy.IntensityValue;
 
-
             float t = Mathf.Repeat(Time.time, 200f);
 
             float intensityGate = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.7f, 1f, FearValueProxy.IntensityValue));
@@ -66,7 +65,6 @@ namespace BlueBeard.Effects
 
             distortion.SetFloat(StretchXID, _xValue);
             distortion.SetFloat(StretchYID, _yValue);
-
 
             if (FearValueProxy.Hiding == false)
                 grain = Mathf.Lerp(0, 0.05f, FearValueProxy.IntensityValue);
