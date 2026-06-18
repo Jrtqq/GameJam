@@ -1396,7 +1396,6 @@ GameObject:
   - component: {fileID: 139769622}
   - component: {fileID: 139769621}
   - component: {fileID: 139769620}
-  - component: {fileID: 139769619}
   m_Layer: 7
   m_Name: GameObject (4)
   m_TagString: Untagged
@@ -1419,23 +1418,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1320578295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &139769619
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 139769617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1188472318, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &139769620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2658,7 +2640,6 @@ GameObject:
   - component: {fileID: 267683777}
   - component: {fileID: 267683776}
   - component: {fileID: 267683775}
-  - component: {fileID: 267683774}
   m_Layer: 7
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -2681,23 +2662,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &267683774
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 267683772}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -2028980330, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &267683775
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2971,7 +2935,6 @@ GameObject:
   - component: {fileID: 273675606}
   - component: {fileID: 273675605}
   - component: {fileID: 273675604}
-  - component: {fileID: 273675603}
   m_Layer: 7
   m_Name: GameObject (2)
   m_TagString: Untagged
@@ -2994,23 +2957,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &273675603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 273675601}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 177910622, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &273675604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3212,7 +3158,6 @@ GameObject:
   - component: {fileID: 286536303}
   - component: {fileID: 286536302}
   - component: {fileID: 286536301}
-  - component: {fileID: 286536300}
   m_Layer: 7
   m_Name: GameObject (4)
   m_TagString: Untagged
@@ -3235,23 +3180,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2079842435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &286536300
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 286536298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1943753783, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &286536301
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4513,7 +4441,6 @@ GameObject:
   - component: {fileID: 390851347}
   - component: {fileID: 390851346}
   - component: {fileID: 390851345}
-  - component: {fileID: 390851344}
   m_Layer: 7
   m_Name: GameObject (2)
   m_TagString: Untagged
@@ -4536,23 +4463,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2079842435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &390851344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 390851342}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1419340327, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &390851345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4901,7 +4811,6 @@ GameObject:
   - component: {fileID: 392031991}
   - component: {fileID: 392031990}
   - component: {fileID: 392031989}
-  - component: {fileID: 392031988}
   m_Layer: 7
   m_Name: GameObject (2)
   m_TagString: Untagged
@@ -4924,23 +4833,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1320578295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &392031988
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 392031986}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -1641606846, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &392031989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5903,7 +5795,6 @@ GameObject:
   - component: {fileID: 493432170}
   - component: {fileID: 493432169}
   - component: {fileID: 493432168}
-  - component: {fileID: 493432167}
   m_Layer: 7
   m_Name: GameObject (2)
   m_TagString: Untagged
@@ -5926,23 +5817,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &493432167
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 493432165}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -855184345, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &493432168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7496,7 +7370,6 @@ GameObject:
   - component: {fileID: 650087300}
   - component: {fileID: 650087299}
   - component: {fileID: 650087298}
-  - component: {fileID: 650087297}
   m_Layer: 7
   m_Name: GameObject (5)
   m_TagString: Untagged
@@ -7519,23 +7392,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &650087297
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 650087295}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1486907342, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &650087298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7562,7 +7418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoreItem
   <Determination>k__BackingField: 0
-  <Compassion>k__BackingField: 0.8
+  <Compassion>k__BackingField: 0.08
   <NpcText>k__BackingField: "\u041E\u043D\u043E \u0434\u043B\u044F \u043C\u0435\u043D\u044F
     \u0431\u043E\u043B\u044C\u0448\u0435\u0432\u0430\u0442\u043E. \u043D\u043E \u044D\u0442\u043E
     \u043D\u0438\u0447\u0435\u0433\u043E."
@@ -7930,7 +7786,6 @@ GameObject:
   - component: {fileID: 652826612}
   - component: {fileID: 652826611}
   - component: {fileID: 652826610}
-  - component: {fileID: 652826609}
   m_Layer: 7
   m_Name: GameObject
   m_TagString: Untagged
@@ -7953,23 +7808,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &652826609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 652826607}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -869438482, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &652826610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8225,7 +8063,6 @@ GameObject:
   - component: {fileID: 657423667}
   - component: {fileID: 657423666}
   - component: {fileID: 657423665}
-  - component: {fileID: 657423664}
   m_Layer: 7
   m_Name: GameObject
   m_TagString: Untagged
@@ -8248,23 +8085,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &657423664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 657423662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1096844944, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &657423665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8559,7 +8379,6 @@ GameObject:
   - component: {fileID: 712571246}
   - component: {fileID: 712571245}
   - component: {fileID: 712571244}
-  - component: {fileID: 712571243}
   m_Layer: 7
   m_Name: GameObject (4)
   m_TagString: Untagged
@@ -8582,23 +8401,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &712571243
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 712571241}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1873697969, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &712571244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10741,7 +10543,6 @@ GameObject:
   - component: {fileID: 906430966}
   - component: {fileID: 906430965}
   - component: {fileID: 906430964}
-  - component: {fileID: 906430963}
   m_Layer: 7
   m_Name: GameObject (3)
   m_TagString: Untagged
@@ -10764,23 +10565,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &906430963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 906430961}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 991185723, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &906430964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11690,7 +11474,6 @@ GameObject:
   - component: {fileID: 963553544}
   - component: {fileID: 963553543}
   - component: {fileID: 963553542}
-  - component: {fileID: 963553541}
   m_Layer: 7
   m_Name: GameObject (3)
   m_TagString: Untagged
@@ -11713,23 +11496,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1320578295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &963553541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 963553539}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -124644092, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &963553542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12326,7 +12092,6 @@ GameObject:
   - component: {fileID: 1035430195}
   - component: {fileID: 1035430194}
   - component: {fileID: 1035430193}
-  - component: {fileID: 1035430200}
   m_Layer: 7
   m_Name: GameObject
   m_TagString: Untagged
@@ -12530,23 +12295,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1035430200
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1035430191}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -755778190, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!1 &1037488501
 GameObject:
   m_ObjectHideFlags: 0
@@ -13694,7 +13442,6 @@ GameObject:
   - component: {fileID: 1180759880}
   - component: {fileID: 1180759879}
   - component: {fileID: 1180759878}
-  - component: {fileID: 1180759877}
   m_Layer: 7
   m_Name: GameObject (3)
   m_TagString: Untagged
@@ -13717,23 +13464,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2079842435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1180759877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1180759875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 744512970, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &1180759878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14374,7 +14104,6 @@ GameObject:
   - component: {fileID: 1262488807}
   - component: {fileID: 1262488806}
   - component: {fileID: 1262488805}
-  - component: {fileID: 1262488804}
   m_Layer: 7
   m_Name: GameObject
   m_TagString: Untagged
@@ -14397,23 +14126,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2079842435}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1262488804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1262488802}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -1842260812, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &1262488805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20122,7 +19834,6 @@ GameObject:
   - component: {fileID: 1886983313}
   - component: {fileID: 1886983312}
   - component: {fileID: 1886983311}
-  - component: {fileID: 1886983310}
   m_Layer: 7
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -20145,23 +19856,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1320578295}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1886983310
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1886983308}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1854348944, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &1886983311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21527,6 +21221,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGameMenues
   playerContex: {fileID: 962221488}
+  diaryMenu: {fileID: 1201233459}
 --- !u!1001 &2035516009
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22004,7 +21699,6 @@ GameObject:
   - component: {fileID: 2075993671}
   - component: {fileID: 2075993670}
   - component: {fileID: 2075993669}
-  - component: {fileID: 2075993668}
   m_Layer: 7
   m_Name: GameObject (5)
   m_TagString: Untagged
@@ -22027,23 +21721,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2075993668
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2075993666}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 1445341108, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &2075993669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22278,7 +21955,6 @@ GameObject:
   - component: {fileID: 2082125277}
   - component: {fileID: 2082125276}
   - component: {fileID: 2082125275}
-  - component: {fileID: 2082125274}
   m_Layer: 7
   m_Name: GameObject (4)
   m_TagString: Untagged
@@ -22301,23 +21977,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 674208323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2082125274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2082125272}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -443036234, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &2082125275
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22343,7 +22002,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cbc35d6b489d9148940fdd895173062, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LoreItem
-  <Determination>k__BackingField: 0.8
+  <Determination>k__BackingField: 0.08
   <Compassion>k__BackingField: 0
   <NpcText>k__BackingField: "\u0422\u0430\u043A\u0430\u044F \u043D\u0435\u043F\u043E\u0434\u0430\u0442\u043B\u0438\u0432\u0430\u044F
     \u0442\u043A\u0430\u043D\u044C, \u043A\u0430\u043A \u0447\u0451\u0440\u0441\u0442\u0432\u044B\u0439
@@ -22712,7 +22371,6 @@ GameObject:
   - component: {fileID: 2098328965}
   - component: {fileID: 2098328964}
   - component: {fileID: 2098328963}
-  - component: {fileID: 2098328962}
   m_Layer: 7
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -22735,23 +22393,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2098328962
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2098328960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: 581236755, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &2098328963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23044,7 +22685,6 @@ GameObject:
   - component: {fileID: 2122185484}
   - component: {fileID: 2122185483}
   - component: {fileID: 2122185482}
-  - component: {fileID: 2122185481}
   m_Layer: 7
   m_Name: GameObject (3)
   m_TagString: Untagged
@@ -23067,23 +22707,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 916135696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2122185481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2122185479}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 458c5baaa7e8be744a9f68c2504afb6d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BlueBeard.Items.InventoryItem
-  throwForce: 100
-  throwOffsetRatio: 0.3
-  sprite: {fileID: -703354110, guid: cf3d9827e476bc74e926e27fbbdbc7c2, type: 3}
-  name: 
-  description: 
 --- !u!114 &2122185482
 MonoBehaviour:
   m_ObjectHideFlags: 0

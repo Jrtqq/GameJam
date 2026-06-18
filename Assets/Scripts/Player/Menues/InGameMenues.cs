@@ -12,7 +12,7 @@ namespace BlueBeard.Player.InGameMenues
     public class InGameMenues : MonoBehaviour
     {
         [SerializeField] private PlayerContext playerContex;
-        //[SerializeField] private GameObject inventoryUI;
+        [SerializeField] private GameObject diaryMenu;
 
         public event Action<bool> Paused;
 
@@ -30,6 +30,9 @@ namespace BlueBeard.Player.InGameMenues
 
         private void OnPauseButton(InputAction.CallbackContext context)
         {
+            if (diaryMenu.activeSelf)
+                return;
+
             if (Time.timeScale <= 0)
                 Time.timeScale = 1;
             else
@@ -58,10 +61,6 @@ namespace BlueBeard.Player.InGameMenues
 
         private void CheckGameState(IGameState state)
         {
-            if (state is FinalState)
-            {
-                gameObject.SetActive(false);
-            }
         }
     }
 }
